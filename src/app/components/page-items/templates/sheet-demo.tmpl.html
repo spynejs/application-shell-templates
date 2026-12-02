@@ -1,0 +1,117 @@
+<header class="components-demo__header">
+  <h2>{{headline}}</h2>
+  <p>{{intro}}</p>
+</header>
+
+<section class="components-demo__kind" aria-labelledby="sheet-demo-bottom">
+  <h3 id="sheet-demo-bottom">{{bottomName}}</h3>
+  <p class="components-demo__note">{{bottomNote}}</p>
+  <div class="components-demo__set">
+    <button type="button" class="spyne-btn spyne-btn-tonal" data-sheet="sheet-demo-share">
+      <span>{{bottomOpen}}</span>
+    </button>
+  </div>
+
+  <dialog
+    class="spyne-sheet spyne-sheet--bottom"
+    id="sheet-demo-share"
+    aria-labelledby="sheet-demo-share-title"
+  >
+    <div
+      class="spyne-sheet__scrim"
+      aria-hidden="true"
+      data-sheet="sheet-demo-share"
+      data-sheet-action="close"
+    ></div>
+    <div class="spyne-sheet__container">
+      <h2 class="spyne-sheet__headline" id="sheet-demo-share-title">
+        {{bottomTitle}}
+      </h2>
+      <div class="spyne-sheet__content">
+        <p>{{bottomText}}</p>
+        <div class="spyne-chips">
+          {{#shareWays}}
+          <button
+            type="button"
+            class="spyne-chip"
+            data-sheet="sheet-demo-share"
+            data-sheet-action="close"
+          >
+            <svg class="spyne-icon" viewBox="0 -960 960 960" aria-hidden="true">
+              <path d="{{attrIconPath}}" />
+            </svg>
+            <span>{{label}}</span>
+          </button>
+          {{/shareWays}}
+        </div>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<section class="components-demo__kind" aria-labelledby="sheet-demo-side">
+  <h3 id="sheet-demo-side">{{sideName}}</h3>
+  <p class="components-demo__note">{{sideNote}}</p>
+  <div class="components-demo__set">
+    <button type="button" class="spyne-btn spyne-btn-tonal" data-sheet="sheet-demo-filters">
+      <span>{{sideOpen}}</span>
+    </button>
+  </div>
+
+  <dialog
+    class="spyne-sheet spyne-sheet--side"
+    id="sheet-demo-filters"
+    aria-labelledby="sheet-demo-filters-title"
+  >
+    <div
+      class="spyne-sheet__scrim"
+      aria-hidden="true"
+      data-sheet="sheet-demo-filters"
+      data-sheet-action="close"
+    ></div>
+    <div class="spyne-sheet__container">
+      <div class="spyne-sheet__header">
+        <h2 class="spyne-sheet__headline" id="sheet-demo-filters-title">
+          {{sideTitle}}
+        </h2>
+        <button
+          type="button"
+          class="spyne-icon-button"
+          aria-label="{{attrCloseLabel}}"
+          data-sheet="sheet-demo-filters"
+          data-sheet-action="close"
+        >
+          <svg class="spyne-icon" viewBox="0 -960 960 960" aria-hidden="true">
+            <path d="{{attrIconPath}}" />
+          </svg>
+        </button>
+      </div>
+      <div class="spyne-sheet__content">
+        {{#filters}}
+        <label class="spyne-selection spyne-selection--trailing">
+          <input type="checkbox" role="switch" name="{{attrName}}" />
+          <span>{{label}}</span>
+        </label>
+        {{/filters}}
+      </div>
+      <div class="spyne-sheet__actions">
+        <button
+          type="button"
+          class="spyne-btn spyne-btn-filled"
+          data-sheet="sheet-demo-filters"
+          data-sheet-action="close"
+        >
+          <span>{{sideApply}}</span>
+        </button>
+        <button
+          type="button"
+          class="spyne-btn spyne-btn-outlined"
+          data-sheet="sheet-demo-filters"
+          data-sheet-action="close"
+        >
+          <span>{{sideCancel}}</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+</section>

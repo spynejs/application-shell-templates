@@ -1,0 +1,31 @@
+<div class="spyne-carousel">
+  <header class="spyne-carousel__header">
+    <h2 class="spyne-carousel__title">{{title}}</h2>
+    <label class="spyne-chip spyne-chip--filter spyne-carousel__show-all">
+      <input type="checkbox" />
+      <span>{{showAll}}</span>
+    </label>
+  </header>
+  <div
+    class="spyne-carousel__scroller"
+    tabindex="0"
+    role="region"
+    aria-label="{{attrLabel}}"
+  >
+    <ul class="spyne-carousel__items">
+      {{#items}}
+      <li class="spyne-carousel__item">
+        <figure>
+          <img
+            class="spyne-carousel__image"
+            src="{{attrImageSrc}}"
+            alt="{{attrImageAlt}}"
+            loading="lazy"
+          />
+          <figcaption class="spyne-carousel__label">{{label}}</figcaption>
+        </figure>
+      </li>
+      {{/items}}
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,72 @@
+// Styles for the contact-form page-item (contact-us.tmpl.html / ContactUsView).
+// Shell-owned so generated data stays content-only.
+.spyne-contact-us {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-inline-size: 720px;
+  // holds the section's footprint when the form is replaced by the status
+  // message, so the page below it does not jump on submit
+  min-block-size: 30rem;
+
+  .spyne-contact-us__status {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
+    min-block-size: inherit;
+
+    .spyne-contact-us__status-title {
+      margin: 0;
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+
+    .spyne-contact-us__status-msg {
+      margin: 0;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+    }
+  }
+
+  &.spyne-contact-us--submitted {
+    .spyne-contact-us__status {
+      display: flex;
+    }
+
+    .spyne-contact-us__form-holder {
+      display: none;
+    }
+  }
+
+  .spyne-contact-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin: 0 0 1rem;
+  }
+
+  .spyne-contact-us__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-block-end: 1rem;
+
+    label {
+      font-weight: 600;
+    }
+
+    input,
+    textarea {
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #8884;
+      border-radius: 8px;
+      font: inherit;
+      background: transparent;
+      color: inherit;
+    }
+  }
+
+  .spyne-contact-us__actions {
+    margin-block-start: 0.5rem;
+  }
+}

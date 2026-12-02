@@ -1,0 +1,34 @@
+// One focus indicator.
+//
+// Material marks keyboard focus the same way everywhere: a 3px line in the secondary
+// colour, 2px outside the element. The Shell's links, navigation and icon buttons
+// each drew their own. This rule gives them Material's.
+//
+// Left out, because each already has Material's own indicator for its kind: buttons
+// (.spyne-btn), cards that are links, the drawer's links (drawn inside the item) and text
+// fields (a thicker outline in the primary colour).
+//
+// And the stage, which the link that skips to the content gives the focus to: it is
+// the whole page, and a ring round a whole page says nothing.
+
+@use 'sass:map';
+@use '../../00-spynejs-design-system/tokens/theme';
+
+$thickness: map.get(theme.$focus-ring, 'thickness');
+$offset: map.get(theme.$focus-ring, 'outer-offset');
+$color: map.get(map.get(theme.$button, base), 'focus-indicator-color');
+
+@mixin styles {
+  main#app {
+    :is(a, button, summary, [tabindex]):not(
+        .spyne-btn,
+        .spyne-page-card,
+        #menu-drawer *,
+        #stage-view
+      ):focus-visible {
+      outline: $thickness solid $color;
+      outline-offset: $offset;
+      box-shadow: none;
+    }
+  }
+}

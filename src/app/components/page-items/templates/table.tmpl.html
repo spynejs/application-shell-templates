@@ -1,0 +1,17 @@
+<div class="spyne-page-item--table">
+  <h2 class="spyne-table-title">{{title}}</h2>
+  <div
+    class="spyne-table-scroll"
+    tabindex="0"
+    role="region"
+    aria-label="{{attrLabel}}"
+  >
+    <table class="spyne-table">
+      <thead>
+        <tr>{{#head}}<th scope="col">{{.}}</th>{{/head}}</tr>
+      </thead>
+      <tbody>{{#rows}}<tr>{{#cells}}<td>{{.}}</td>{{/cells}}</tr>{{/rows}}</tbody>
+    </table>
+  </div>
+  <p class="spyne-table-note">{{note}}</p>
+</div>

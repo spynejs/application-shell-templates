@@ -1,0 +1,21 @@
+// What the extractor compiles. It walks every public variable of the reader
+// (_google-tokens.scss) and hands each value to `emit`, a function the extractor
+// script defines: the path to the value, the value as Sass writes it, and its type.
+// It makes no CSS.
+@use 'sass:list';
+@use 'sass:meta';
+@use 'google-tokens';
+
+@mixin _walk($path, $value) {
+  @if meta.type-of($value) == 'map' {
+    @each $key, $inner in $value {
+      @include _walk(list.append($path, '#{$key}'), $inner);
+    }
+  } @else {
+    $_: emit($path, meta.inspect($value), meta.type-of($value));
+  }
+}
+
+@each $name, $value in meta.module-variables(google-tokens) {
+  @include _walk(('#{$name}'), $value);
+}

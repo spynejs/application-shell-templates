@@ -1,0 +1,35 @@
+// The table, as Carbon draws its data table.
+//
+// The theme's values make a header and a row 48px high and give the header a
+// surface of its own. Left for here: the header's heavier words, the size of a
+// cell's words, a row's own surface, and the darker one it takes under the
+// pointer.
+
+@mixin styles {
+  main#app .spyne-table {
+    thead th {
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.125rem;
+      letter-spacing: 0.01rem;
+    }
+
+    td,
+    tbody th {
+      background: var(--carbon-layer-02);
+      font-size: 0.875rem;
+      line-height: 1.125rem;
+      letter-spacing: 0.01rem;
+    }
+
+    tbody tr:nth-child(even) :is(td, th) {
+      background: var(--carbon-layer-02);
+    }
+
+    @media (hover: hover) {
+      tbody tr:hover :is(td, th) {
+        background: var(--spyne-color-surface-4);
+      }
+    }
+  }
+}

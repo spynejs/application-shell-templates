@@ -1,0 +1,31 @@
+<div class="spyne-page-item--price-list">
+  <header class="spyne-price-list-header">
+    <h2 class="spyne-price-list-title">{{title}}</h2>
+    <p class="spyne-price-list-subtitle">{{subtitle}}</p>
+  </header>
+  <ul class="spyne-price-list-items" role="list">
+    {{#items}}
+    <li class="spyne-price-list-item">
+      <div class="spyne-price-list-what">
+        <h3 class="spyne-price-list-name">{{name}}</h3>
+        <p class="spyne-price-list-desc">{{desc}}</p>
+      </div>
+      <p class="spyne-price-list-cost">
+        <span class="spyne-price-list-price">{{price}}</span>
+        <span class="spyne-price-list-unit">{{unit}}</span>
+      </p>
+    </li>
+    {{/items}}
+  </ul>
+  <p class="spyne-price-list-footnote">{{footnote}}</p>
+  <a
+    class="spyne-price-list-cta spyne-btn {{attrButtonClass}}"
+    data-channel="ROUTE"
+    data-event-prevent-default="true"
+    data-page-id="{{attrPageId}}"
+    data-topic-id="{{attrTopicId}}"
+    data-end-route="true"
+    href="{{attrCtaHref}}"
+    >{{ctaText}}</a
+  >
+</div>

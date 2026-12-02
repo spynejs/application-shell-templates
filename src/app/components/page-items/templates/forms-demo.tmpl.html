@@ -1,0 +1,249 @@
+<header class="forms-demo__header">
+  <h2>{{headline}}</h2>
+  <p>{{intro}}</p>
+</header>
+
+<section class="forms-demo__kind" aria-labelledby="forms-demo-checkbox">
+  <h3 id="forms-demo-checkbox">{{checkboxName}}</h3>
+  <p class="forms-demo__note">{{checkboxNote}}</p>
+  <div class="forms-demo__set">
+    <label class="spyne-selection">
+      <input type="checkbox" name="demo-checkbox-off" />
+      <span>{{off}}</span>
+    </label>
+    <label class="spyne-selection">
+      <input type="checkbox" name="demo-checkbox-on" checked />
+      <span>{{on}}</span>
+    </label>
+    <label class="spyne-selection">
+      <input type="checkbox" name="demo-checkbox-error" aria-invalid="true" />
+      <span>{{inError}}</span>
+    </label>
+    <label class="spyne-selection">
+      <input type="checkbox" name="demo-checkbox-disabled" disabled />
+      <span>{{disabled}}</span>
+    </label>
+    <label class="spyne-selection">
+      <input
+        type="checkbox"
+        name="demo-checkbox-disabled-on"
+        checked
+        disabled
+      />
+      <span>{{disabledOn}}</span>
+    </label>
+  </div>
+</section>
+
+<section class="forms-demo__kind" aria-labelledby="forms-demo-radio">
+  <h3 id="forms-demo-radio">{{radioName}}</h3>
+  <p class="forms-demo__note">{{radioNote}}</p>
+  <div class="forms-demo__set">
+    <div
+      class="spyne-selection-group"
+      role="radiogroup"
+      aria-labelledby="forms-demo-radio-a"
+    >
+      <span class="spyne-selection-group__label" id="forms-demo-radio-a"
+        >{{radioSetLabel}}</span
+      >
+      <div class="spyne-selection-group__options">
+        <label class="spyne-selection">
+          <input type="radio" name="demo-radio" value="one" checked />
+          <span>{{radioOne}}</span>
+        </label>
+        <label class="spyne-selection">
+          <input type="radio" name="demo-radio" value="two" />
+          <span>{{radioTwo}}</span>
+        </label>
+        <label class="spyne-selection">
+          <input type="radio" name="demo-radio" value="three" />
+          <span>{{radioThree}}</span>
+        </label>
+      </div>
+    </div>
+    <div
+      class="spyne-selection-group"
+      role="radiogroup"
+      aria-labelledby="forms-demo-radio-b"
+    >
+      <span class="spyne-selection-group__label" id="forms-demo-radio-b"
+        >{{radioErrorLabel}}</span
+      >
+      <div class="spyne-selection-group__options">
+        <label class="spyne-selection">
+          <input
+            type="radio"
+            name="demo-radio-error"
+            value="one"
+            aria-invalid="true"
+          />
+          <span>{{radioOne}}</span>
+        </label>
+        <label class="spyne-selection">
+          <input
+            type="radio"
+            name="demo-radio-error"
+            value="two"
+            aria-invalid="true"
+          />
+          <span>{{radioTwo}}</span>
+        </label>
+      </div>
+      <p class="spyne-selection-group__error">{{radioErrorText}}</p>
+    </div>
+    <div
+      class="spyne-selection-group"
+      role="radiogroup"
+      aria-labelledby="forms-demo-radio-c"
+    >
+      <span class="spyne-selection-group__label" id="forms-demo-radio-c"
+        >{{radioDisabledLabel}}</span
+      >
+      <div class="spyne-selection-group__options">
+        <label class="spyne-selection">
+          <input
+            type="radio"
+            name="demo-radio-disabled"
+            value="one"
+            checked
+            disabled
+          />
+          <span>{{radioOne}}</span>
+        </label>
+        <label class="spyne-selection">
+          <input type="radio" name="demo-radio-disabled" value="two" disabled />
+          <span>{{radioTwo}}</span>
+        </label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="forms-demo__kind" aria-labelledby="forms-demo-switch">
+  <h3 id="forms-demo-switch">{{switchName}}</h3>
+  <p class="forms-demo__note">{{switchNote}}</p>
+  <div class="forms-demo__set">
+    <label class="spyne-selection">
+      <input type="checkbox" role="switch" name="demo-switch-off" />
+      <span>{{off}}</span>
+    </label>
+    <label class="spyne-selection">
+      <input type="checkbox" role="switch" name="demo-switch-on" checked />
+      <span>{{on}}</span>
+    </label>
+    <label class="spyne-selection">
+      <input
+        type="checkbox"
+        role="switch"
+        name="demo-switch-disabled"
+        disabled
+      />
+      <span>{{disabled}}</span>
+    </label>
+    <label class="spyne-selection">
+      <input
+        type="checkbox"
+        role="switch"
+        name="demo-switch-disabled-on"
+        checked
+        disabled
+      />
+      <span>{{disabledOn}}</span>
+    </label>
+  </div>
+  <div class="forms-demo__list">
+    <label class="spyne-selection spyne-selection--trailing">
+      <input
+        type="checkbox"
+        role="switch"
+        name="demo-switch-trailing"
+        checked
+      />
+      <span>{{switchTrailing}}</span>
+    </label>
+  </div>
+</section>
+
+<section class="forms-demo__kind" aria-labelledby="forms-demo-slider">
+  <h3 id="forms-demo-slider">{{sliderName}}</h3>
+  <p class="forms-demo__note">{{sliderNote}}</p>
+  <div class="forms-demo__fields">
+    <div class="spyne-slider-field">
+      <label for="forms-demo-slider-a">{{sliderLabel}}</label>
+      <input
+        id="forms-demo-slider-a"
+        type="range"
+        name="demo-slider"
+        min="0"
+        max="100"
+        value="30"
+      />
+    </div>
+    <div class="spyne-slider-field">
+      <label for="forms-demo-slider-b">{{disabled}}</label>
+      <input
+        id="forms-demo-slider-b"
+        type="range"
+        name="demo-slider-disabled"
+        min="0"
+        max="100"
+        value="60"
+        disabled
+      />
+    </div>
+  </div>
+</section>
+
+<section class="forms-demo__kind" aria-labelledby="forms-demo-filled">
+  <h3 id="forms-demo-filled">{{filledName}}</h3>
+  <p class="forms-demo__note">{{filledNote}}</p>
+  <div class="forms-demo__fields spyne-fields-filled">
+    <div class="spyne-contact-us__field">
+      <label for="forms-demo-filled-a">{{filledLabel}}</label>
+      <input
+        id="forms-demo-filled-a"
+        type="text"
+        name="demo-filled"
+        placeholder="{{attrFilledPlaceholder}}"
+      />
+    </div>
+    <div class="spyne-contact-us__field">
+      <label for="forms-demo-filled-b">{{filledIconLabel}}</label>
+      <svg
+        class="spyne-icon spyne-contact-us__field-icon spyne-contact-us__field-icon--leading"
+        viewBox="0 -960 960 960"
+        aria-hidden="true"
+      >
+        <path d="{{attrIconPath}}" />
+      </svg>
+      <input
+        id="forms-demo-filled-b"
+        type="email"
+        name="demo-filled-icon"
+        placeholder="{{attrFilledPlaceholder}}"
+        value="you@example.com"
+      />
+      <p class="spyne-contact-us__field-support">{{filledSupport}}</p>
+    </div>
+    <div class="spyne-contact-us__field">
+      <label for="forms-demo-filled-c">{{filledSelectLabel}}</label>
+      <select id="forms-demo-filled-c" name="demo-filled-select">
+        <option value=""></option>
+        <option value="one">{{%radioOne%}}</option>
+        <option value="two">{{%radioTwo%}}</option>
+        <option value="three">{{%radioThree%}}</option>
+      </select>
+    </div>
+    <div class="spyne-contact-us__field">
+      <label for="forms-demo-filled-d">{{disabled}}</label>
+      <input
+        id="forms-demo-filled-d"
+        type="text"
+        name="demo-filled-disabled"
+        placeholder="{{attrFilledPlaceholder}}"
+        disabled
+      />
+    </div>
+  </div>
+</section>

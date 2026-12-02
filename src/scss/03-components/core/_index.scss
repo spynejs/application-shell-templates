@@ -1,0 +1,115 @@
+// Material component styles.
+//
+// Everything in this folder restyles the Shell's elements as Material components
+// without editing the Shell's own style files: each file here is loaded after them
+// (app.scss includes `styles` last), so the cascade does the work and a merge from
+// upstream has nothing to collide with. The button and the navigation drawer were
+// ported before this folder existed and live where they were written
+// (elements/_buttons.scss, ui/menu-drawer.scss).
+@use 'accordion';
+@use 'app-bar';
+@use 'badge';
+@use 'button-group';
+@use 'cards';
+@use 'carousel';
+@use 'checkbox';
+@use 'chips';
+@use 'date-picker';
+@use 'dialog';
+@use 'field-extras';
+@use 'filled-text-field';
+@use 'focus';
+@use 'footer-links';
+@use 'icon';
+@use 'icon-button';
+@use 'list';
+@use 'menu';
+@use 'motion';
+@use 'navigation';
+@use 'progress';
+@use 'radio';
+@use 'search';
+@use 'select';
+@use 'selection';
+@use 'sheet';
+@use 'skip-link';
+@use 'slider';
+@use 'snackbar';
+@use 'switch';
+@use 'table';
+@use 'tabs';
+@use 'text-fields';
+@use 'tooltip';
+@use 'type';
+
+// The places a pack's styles go are named, and given to the block the mixin is
+// included with: `@include styles using ($slot) { ... }` (app.scss). Included
+// with no block, the styles are the base's alone.
+@mixin styles {
+  @content ('properties');
+  @include type.styles;
+  @include cards.styles;
+  @include list.styles;
+  @include icon.styles;
+  @include app-bar.styles;
+  @include navigation.styles;
+  @include text-fields.styles;
+  // After the text fields, each adding to the field they draw: what a field may
+  // hold beside its control; the select's arrow; then the filled field, which
+  // changes the outlined one where something round it asks.
+  @include field-extras.styles;
+  @include select.styles;
+  @include filled-text-field.styles;
+  // After the text fields: a choice in a form shows the field's own error line.
+  @include checkbox.styles;
+  @include radio.styles;
+  @include switch.styles;
+  @include selection.styles;
+  @include slider.styles;
+  // After the checkbox: a filter chip is a checkbox drawn as a chip, and takes
+  // the drawing of one off the control inside it.
+  @include chips.styles;
+  @include icon-button.styles;
+  @include progress.styles;
+  // After the list: an accordion is rows of one, that open.
+  @include accordion.styles;
+  @include table.styles;
+  @include focus.styles;
+  @include motion.styles;
+  @include snackbar.styles;
+  // A pack's styles that have to come after focus and the snackbar.
+  @content ('after-snackbar');
+  // After focus: a tab draws its own focus indicator.
+  @include tabs.styles;
+  // A pack's styles that have to come after the tabs, the snackbar and the
+  // footer's own styles.
+  @content ('after-tabs');
+  @include tooltip.styles;
+  // After the buttons' own styles and focus: a dialog's actions are text buttons,
+  // and a menu's item draws its own focus indicator.
+  @include dialog.styles;
+  @include menu.styles;
+  // After the text fields, the icon button and the header's own styles: its
+  // field undoes a text field's outline, and its button stands in the header.
+  @include search.styles;
+  // After the buttons' own styles, the selection controls and the icon button:
+  // a sheet holds them.
+  @include sheet.styles;
+  // After the chips: its "Show all" is a filter chip.
+  @include carousel.styles;
+  // After the text fields, the select and the icon button: its field is a text
+  // field, its month and its year undo a select's field, and its buttons are
+  // icon buttons.
+  @include date-picker.styles;
+  // After the checkbox and the radio button: a button of a group is one of
+  // them, and takes the drawing of one off the control inside it.
+  @include button-group.styles;
+  // After the footer's own styles, the FAB and focus: the footer's links make it
+  // as tall as what it holds, and the link that skips to the content is a button
+  // that stands where it is told.
+  @include footer-links.styles;
+  @include skip-link.styles;
+  // After the navigation, the bar and the rail: a badge stands on a destination
+  // and in a header's link.
+  @include badge.styles;
+}

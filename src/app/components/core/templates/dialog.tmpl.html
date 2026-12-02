@@ -1,0 +1,32 @@
+<div
+  class="spyne-dialog__scrim"
+  aria-hidden="true"
+  data-answer="dismiss"
+  data-dialog-id="{{attrDialogId}}"
+></div>
+<div class="spyne-dialog__container">
+  {{#headline}}
+  <h2 class="spyne-dialog__headline" id="{{attrId}}">{{words}}</h2>
+  {{/headline}}
+  <p class="spyne-dialog__text" id="{{attrTextId}}">{{text}}</p>
+  <div class="spyne-dialog__actions">
+    {{#dismiss}}
+    <button
+      type="button"
+      class="spyne-btn spyne-btn-text"
+      data-answer="dismiss"
+      data-dialog-id="{{attrDialogId}}"
+    >
+      <span>{{label}}</span>
+    </button>
+    {{/dismiss}}
+    <button
+      type="button"
+      class="spyne-btn spyne-btn-text"
+      data-answer="confirm"
+      data-dialog-id="{{attrDialogId}}"
+    >
+      <span>{{confirmLabel}}</span>
+    </button>
+  </div>
+</div>

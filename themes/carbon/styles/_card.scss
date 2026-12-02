@@ -1,0 +1,41 @@
+// Cards, as Carbon draws its tiles.
+//
+// The theme's values make a card flat and square, with no line round it, on a
+// quiet surface that shows against the page. A card that is a link darkens under
+// the pointer and has a focus line inside its edge.
+//
+// Left for here: a card's surface where it stands on a page item, and the size
+// and weight of its words, which Carbon sets plainer than a title.
+
+@mixin styles {
+  main#app {
+    // Each layer shows against the one under it. A page item is already the
+    // quiet surface, so a card inside one is the next layer (_layers.scss).
+    .spyne-page-item
+      :is(.spyne-page-card, .spyne-feature-card, .spyne-testimonial) {
+      background: var(--carbon-layer-02);
+    }
+
+    .spyne-card__title,
+    .spyne-feature-card h2 {
+      font-size: 1.25rem;
+      font-weight: 400;
+      line-height: 1.75rem;
+      letter-spacing: 0;
+    }
+
+    .spyne-card__meta,
+    .spyne-feature-card p {
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      letter-spacing: 0.01rem;
+    }
+
+    // Tiles stand close, with a hairline of the surface under them between.
+    .spyne-card-list,
+    .spyne-features,
+    .spyne-testimonials-grid {
+      gap: 1px;
+    }
+  }
+}

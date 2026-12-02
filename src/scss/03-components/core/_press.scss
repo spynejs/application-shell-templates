@@ -1,0 +1,50 @@
+// What a press looks like: the layer a component gives up for it, and that layer
+// while the component is pressed.
+//
+// A component that takes a press draws it on a pseudo-element, with two mixins:
+// `layer` on the pseudo-element, and `pressed` on it while its element is pressed.
+// What the two draw is not the component's to say. Left as it is, this file draws
+// a flat layer in the component's pressed color, which fades in and out. A pack
+// that draws a press its own way gives its two mixins when the app's stylesheet
+// loads this file (app.scss), and every component then draws that:
+//
+//   @use '03-components/core/press' with (
+//     $layer: meta.get-mixin('layer', 'ripple'),
+//     $pressed: meta.get-mixin('pressed', 'ripple')
+//   );
+//
+// A pack's mixins take what these take.
+
+@use 'sass:meta';
+
+$layer: null !default;
+$pressed: null !default;
+
+// On the pseudo-element. $color is the component's pressed state-layer color. The
+// four others say where a press that grows from a point starts when no point was
+// pressed, and how far the pseudo-element stands from its element; a flat layer
+// has no use for them.
+@mixin layer($color, $rest...) {
+  @if $layer != null {
+    @include meta.apply($layer, $color, $rest...);
+  } @else {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: $color;
+    opacity: 0;
+    transition: opacity 150ms linear;
+  }
+}
+
+// On the pseudo-element while its element is pressed. $opacity is the component's
+// pressed state-layer opacity.
+@mixin pressed($opacity) {
+  @if $pressed != null {
+    @include meta.apply($pressed, $opacity);
+  } @else {
+    opacity: $opacity;
+  }
+}

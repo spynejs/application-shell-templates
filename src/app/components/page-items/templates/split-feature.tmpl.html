@@ -1,0 +1,23 @@
+<div class="spyne-page-item--split-feature">
+  {{#rows}}
+  <div class="spyne-split-row">
+    <div class="spyne-split-media">
+      <img class="spyne-split-img" alt="{{headline}}" src="{{attrImageSrc}}" />
+    </div>
+    <div class="spyne-split-copy">
+      <h3 class="spyne-split-headline">{{headline}}</h3>
+      <p class="spyne-split-text">{{text}}</p>
+      <a
+        class="spyne-split-cta spyne-btn {{attrButtonClass}}"
+        data-channel="ROUTE"
+        data-event-prevent-default="true"
+        data-page-id="{{attrPageId}}"
+        data-topic-id="{{attrTopicId}}"
+        data-end-route="true"
+        href="{{ctaHref}}"
+        >{{ctaText}}</a
+      >
+    </div>
+  </div>
+  {{/rows}}
+</div>

@@ -1,0 +1,20 @@
+// The button, as Carbon draws one.
+//
+// The theme's values make it square, 48px high, with its words in a 14px regular
+// face and more room after them than before (16px and 64px). Two things are left
+// for here: where the words stand, and the focus indicator.
+
+@mixin styles {
+  main#app .spyne-btn {
+    // The words begin at the start of the button and do not sit in its middle.
+    justify-content: flex-start;
+
+    // Focus: a line inside the button's edge, and a line of the page's surface
+    // inside that, so the indicator shows on a button of any color.
+    &:focus-visible {
+      outline: 2px solid var(--spyne-color-focus-ring);
+      outline-offset: -2px;
+      box-shadow: inset 0 0 0 3px var(--spyne-color-surface);
+    }
+  }
+}

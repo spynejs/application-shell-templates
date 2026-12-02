@@ -1,0 +1,10 @@
+// Generated from themes/carbon.theme.json by scripts/build-theme.mjs. Do not edit: change the
+// theme's `packs` and run `npm run theme`.
+//
+// The styles of the carbon theme's packs, each put in the places the
+// core's styles name for a pack (03-components/core/_index.scss).
+
+@mixin slot($name) {
+  // No pack of this theme has styles.
+  $_: $name;
+}

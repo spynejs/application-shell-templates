@@ -1,0 +1,15 @@
+// The accordion, as Carbon draws one.
+//
+// The theme's values make a row 40px high with a quiet line between rows. Left
+// for here: the size of a row's words and of what it opens.
+
+@mixin styles {
+  main#app .spyne-accordion {
+    summary,
+    .spyne-accordion__panel {
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      letter-spacing: 0.01rem;
+    }
+  }
+}

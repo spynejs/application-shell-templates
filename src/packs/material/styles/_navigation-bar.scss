@@ -1,0 +1,279 @@
+// Material navigation bar: the app's destinations along the bottom of a compact
+// window (under 600px), each an icon over a label.
+//
+// Values are read at build time from Google's navigation-bar tokens (@material/web
+// 2.5.0, tokens/versions/latest: the Material 3 Expressive set) through
+// themes/material.theme.json. What the tokens do not say follows m3.material.io
+// (Navigation bar, guidelines; read 2026-11-24) and is marked where it is used.
+//
+// The markup is one view, NavDestinationsView (`nav#nav-destinations`): a link for
+// each top-level page. It is in every window; these styles show it as a bar where
+// Material gives a bar:
+//   - in a compact window. Wider windows keep the navigation they had.
+//   - for three to five destinations, the count Material gives a bar. An app with
+//     more, or with two, keeps the menu button and the drawer and has no bar.
+// The app says how many destinations it has on its root, `main#app`, as
+// `data-destinations`. Nothing here, and no script, listens to the window: the
+// width is a media query and the count is an attribute.
+//
+// The menu button and the drawer stay beside the bar: the drawer lists the pages
+// under each destination, which the bar does not.
+//
+// Which destination is selected is a class, `selected`, that the view sets.
+
+@use 'sass:list';
+@use 'sass:map';
+@use 'sass:math';
+@use '../../../scss/00-spynejs-design-system/tokens/theme';
+@use '../../../scss/03-components/core/press';
+@use '../../../scss/03-components/core/type';
+
+$bar: theme.$navigation-bar;
+$item: map.get($bar, 'item-vertical');
+$height: map.get($bar, 'container-height');
+
+// How many destinations a bar takes.
+$counts: (3, 4, 5);
+
+// A phone may keep a strip at the bottom of the window for its own gesture. The bar's
+// surface runs under it and the destinations stay above it. It is 0 where the page
+// is not drawn under that strip.
+$safe-area: env(safe-area-inset-bottom, 0px);
+
+// The app's root where it has a count of destinations a bar takes.
+@function _with-a-bar() {
+  $selectors: ();
+
+  @each $count in $counts {
+    $selectors: list.append(
+      $selectors,
+      "[data-destinations='#{$count}']",
+      $separator: comma
+    );
+  }
+
+  @return ':is(#{$selectors})';
+}
+
+@function _layer($color, $opacity) {
+  @return color-mix(in srgb, $color math.percentage($opacity), transparent);
+}
+
+@mixin styles {
+  main#app {
+    // Not a bar until the rules below say so.
+    #nav-destinations {
+      display: none;
+    }
+
+    @media (width < 600px) {
+      &#{_with-a-bar()} {
+        // Room for the bar: the end of the page is not left under it.
+        padding-block-end: calc(#{$height} + #{$safe-area});
+
+        // The snackbar sits above the bar, not over it: a bar may be covered for a
+        // moment by what a task needs, and is not to be left covered.
+        #snackbar-host {
+          inset-block-end: calc(16px + #{$height} + #{$safe-area});
+        }
+
+        #nav-destinations {
+          position: fixed;
+          // Under the drawer and its scrim (999), which cover it while they are open.
+          z-index: 998;
+          inset-inline: 0;
+          inset-block-end: 0;
+          display: flex;
+          box-sizing: border-box;
+          block-size: calc(#{$height} + #{$safe-area});
+          padding-block-end: $safe-area;
+          background-color: map.get($bar, 'container-color');
+          box-shadow: theme.elevation-shadow(
+            map.get($bar, 'container-elevation')
+          );
+        }
+      }
+    }
+
+    // ---- A destination ----
+    // A segment is as wide as its label needs and no narrower than the indicator,
+    // and what is left of the bar is shared equally among the segments. The whole
+    // segment is the link.
+    //
+    // Material says two things of a bar that a long label sets against each other:
+    // "The navigation bar is divided into equal-width segments", and "Don't wrap or
+    // truncate text as it can make the label hard to understand". The label's rule
+    // is the one kept. Where no label is wider than the indicator the segments are
+    // equal; a longer label widens its own segment by what it needs, and the
+    // others are equal among themselves.
+    .spyne-nav-destination {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: map.get($item, 'active-indicator-icon-label-space');
+      // Stated, so that a segment may be narrower than its label when the labels
+      // together are wider than the bar (below), and never narrower than its pill.
+      min-inline-size: map.get($item, 'active-indicator-width');
+      color: map.get($bar, 'item-inactive-label-text-color');
+      text-decoration: none;
+      // The browser's own flash on a touch: the indicator's state layer and ripple
+      // are the answer to a press here.
+      -webkit-tap-highlight-color: transparent;
+
+      &:hover {
+        text-decoration: none;
+      }
+
+      &:visited {
+        color: map.get($bar, 'item-inactive-label-text-color');
+      }
+
+      &.selected,
+      &.selected:visited {
+        color: map.get($bar, 'item-active-label-text-color');
+      }
+    }
+
+    // The pill behind the icon: the active indicator. It is there for every
+    // destination and filled for the selected one, so the state layer and the
+    // ripple have the same shape whether a destination is selected or not.
+    .spyne-nav-destination__indicator {
+      --_layer: transparent;
+
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      inline-size: map.get($item, 'active-indicator-width');
+      block-size: map.get($item, 'active-indicator-height');
+      border-radius: map.get($bar, 'item-active-indicator-shape');
+      background-image: linear-gradient(var(--_layer), var(--_layer));
+      color: map.get($bar, 'item-inactive-icon-color');
+      // The tokens name no duration for the change of destination. 200ms is
+      // Material's short4, on the standard easing.
+      transition:
+        background-color var(--spyne-motion-duration-short4)
+          var(--spyne-motion-easing-standard),
+        color var(--spyne-motion-duration-short4)
+          var(--spyne-motion-easing-standard);
+
+      .spyne-icon {
+        inline-size: map.get($bar, 'item-icon-size');
+        block-size: map.get($bar, 'item-icon-size');
+      }
+    }
+
+    // The selected destination's icon is filled and the others are outlined. Both
+    // drawings are in the markup; one is shown.
+    .spyne-nav-destination__icon--selected {
+      display: none;
+    }
+
+    .spyne-nav-destination.selected {
+      .spyne-nav-destination__indicator {
+        background-color: map.get($bar, 'item-active-indicator-color');
+        color: map.get($bar, 'item-active-icon-color');
+      }
+
+      .spyne-nav-destination__icon {
+        display: none;
+      }
+
+      .spyne-nav-destination__icon--selected {
+        display: block;
+      }
+    }
+
+    .spyne-nav-destination__label {
+      @include type.style(map.get($bar, 'label-type'));
+
+      // A label is whole wherever the labels fit the bar side by side: five of them
+      // have 360px in the narrowest phone in common use, and "Home", "Listings",
+      // "Neighborhoods", "Selling" and "Agents" take 313px of it. Where they do not
+      // fit, the segments wider than the indicator give up width in proportion and
+      // their labels end in an ellipsis; nothing leaves the bar. Only shorter
+      // labels answer that: `navLabel` in the model.
+      max-inline-size: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: inherit;
+    }
+
+    // ---- States ----
+    // The state layer is the indicator's, in the pressed thing's own shape. The
+    // tokens give its color for a destination selected and not, and its opacities
+    // once (they are Material's for every component).
+    @media (hover: hover) {
+      .spyne-nav-destination:hover .spyne-nav-destination__indicator {
+        --_layer: #{_layer(
+            map.get($bar, 'item-inactive-hovered-state-layer-color'),
+            map.get($bar, 'item-active-hovered-state-layer-opacity')
+          )};
+      }
+
+      .spyne-nav-destination.selected:hover .spyne-nav-destination__indicator {
+        --_layer: #{_layer(
+            map.get($bar, 'item-active-hovered-state-layer-color'),
+            map.get($bar, 'item-active-hovered-state-layer-opacity')
+          )};
+      }
+    }
+
+    .spyne-nav-destination:focus-visible .spyne-nav-destination__indicator {
+      --_layer: #{_layer(
+          map.get($bar, 'item-active-focused-state-layer-color'),
+          map.get($bar, 'item-active-focused-state-layer-opacity')
+        )};
+    }
+
+    // Keyboard focus is Material's one indicator (_focus.scss), drawn round the
+    // pill, not round the whole segment. `#nav-destinations` is in the selector so
+    // that this outweighs that file's rule for every link.
+    #nav-destinations .spyne-nav-destination:focus-visible {
+      outline: none;
+
+      .spyne-nav-destination__indicator {
+        outline: map.get(theme.$focus-ring, 'thickness') solid
+          map.get(map.get(theme.$button, base), 'focus-indicator-color');
+        outline-offset: map.get(theme.$focus-ring, 'outer-offset');
+      }
+    }
+
+    // A press. Where motion is welcome it is Material's ripple, on a pseudo-element
+    // under the icon; it starts from the middle of the pill, which is smaller than
+    // the segment that was pressed. With reduced motion asked for it is a flat
+    // layer.
+    @media (prefers-reduced-motion: reduce) {
+      .spyne-nav-destination:active .spyne-nav-destination__indicator {
+        --_layer: #{_layer(
+            map.get($bar, 'item-active-pressed-state-layer-color'),
+            map.get($bar, 'item-active-pressed-state-layer-opacity')
+          )};
+      }
+
+      .spyne-nav-destination__indicator {
+        transition: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .spyne-nav-destination__indicator::after {
+        @include press.layer(
+          map.get($bar, 'item-active-pressed-state-layer-color')
+        );
+
+        z-index: -1;
+      }
+
+      .spyne-nav-destination:active .spyne-nav-destination__indicator::after {
+        @include press.pressed(
+          map.get($bar, 'item-active-pressed-state-layer-opacity')
+        );
+      }
+    }
+  }
+}

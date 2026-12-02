@@ -1,0 +1,27 @@
+// The Material pack's styles: what Material has and no second design system
+// does. The floating action button, the navigation bar, and the navigation rail.
+//
+// The base's styles leave named places for a pack (`@content` in
+// scss/03-components/core/_index.scss), because where a rule stands among
+// the others decides which one wins. `slot` puts each of the pack's styles in
+// its place, and app.scss calls it for every place the base names.
+@use 'fab';
+@use 'navigation-bar';
+@use 'navigation-rail';
+
+@mixin slot($name) {
+  // After focus and the snackbar: the bar draws its own focus indicator and
+  // moves the snackbar up, by the same weight of selector, so it has to come
+  // later. After the bar: a destination is styled there, and the rail lays it
+  // out.
+  @if $name == 'after-snackbar' {
+    @include navigation-bar.styles;
+    @include navigation-rail.styles;
+  }
+
+  // After the bar, the snackbar and the footer's own styles: the FAB stands
+  // over the first, lifts the second and makes room in the third.
+  @if $name == 'after-tabs' {
+    @include fab.styles;
+  }
+}

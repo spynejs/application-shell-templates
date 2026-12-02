@@ -1,0 +1,22 @@
+<div class="spyne-page-item--products">
+  <header class="spyne-products-header">
+    <h2 class="spyne-products-title">{{title}}</h2>
+    <p class="spyne-products-subtitle">{{subtitle}}</p>
+  </header>
+  <div class="spyne-products-grid">
+    {{#products}}
+    <div class="spyne-product-tile">
+      <div class="spyne-product-media">
+        <img class="spyne-product-img" alt="{{name}}" src="{{attrImageSrc}}" />
+      </div>
+      <div class="spyne-product-row">
+        <div class="spyne-product-copy">
+          <h3 class="spyne-product-name">{{name}}</h3>
+          <p class="spyne-product-variant">{{variant}}</p>
+        </div>
+        <p class="spyne-product-price">{{price}}</p>
+      </div>
+    </div>
+    {{/products}}
+  </div>
+</div>

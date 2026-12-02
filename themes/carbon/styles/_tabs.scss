@@ -1,0 +1,25 @@
+// Tabs, as Carbon draws its line tabs.
+//
+// The theme's values make the row 40px high, with a line under every tab and the
+// accent's line under the one chosen, and set a tab's words at 14px. Left for
+// here: tabs stand at the start of their row at their own width, with their words
+// at the start; the one chosen has heavier words.
+
+@mixin styles {
+  main#app {
+    .spyne-tabs__row {
+      justify-content: flex-start;
+    }
+
+    .spyne-tab {
+      flex: 0 0 auto;
+      justify-content: flex-start;
+      min-inline-size: 96px;
+      padding: 0 16px;
+
+      &.selected .spyne-tab__label {
+        font-weight: 600;
+      }
+    }
+  }
+}

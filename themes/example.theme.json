@@ -1,0 +1,34 @@
+{
+  "name": "example",
+  "label": "Example",
+  "version": 1,
+  "source": "an example of a theme that starts from the default: eight values, one component of its own, and one turned off",
+  "minimum": {
+    "surface": "#fbfaf7",
+    "text": "#1f2421",
+    "accent": "#0b6e4f",
+    "danger": "#b3261e",
+    "font-brand": "Georgia, 'Times New Roman', serif",
+    "font-plain": "system-ui, sans-serif",
+    "radius": "8px",
+    "size-control": "40px"
+  },
+  "disabled": {
+    "carousel": "The example theme leaves the carousel out, to show how a theme turns a component off."
+  },
+  "components": {
+    "button": {
+      "base": {
+        "trailing-space": "24px",
+        "leading-space": "24px"
+      },
+      "sizes": {
+        "sm": {
+          "trailing-space": "24px",
+          "leading-space": "24px",
+          "container-height": "40px"
+        }
+      }
+    }
+  }
+}

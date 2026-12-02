@@ -1,0 +1,91 @@
+// The theme: every value the styles take, and the two functions that draw a
+// shadow from an elevation.
+//
+// The values are in _theme-values.scss, which `npm run theme` writes from a theme
+// file (themes/<name>.theme.json). They are Sass maps:
+//   $sys-static, $sys-color-light, $sys-color-dark, $sys-color-derived
+//     the system's values, keyed by custom-property name without the leading
+//     `--` (spyne-color-accent, spyne-type-body-large-size), the same shape as the
+//     Shell's theme maps, so `theme-vars` emits them unchanged;
+//   $sys-alias
+//     other names for those properties that a theme keeps alive, each a
+//     reference to the property it stands for;
+//   $button, $list, $dialog and the rest
+//     one map per component: its sizes, corners, elevations and opacities as
+//     plain values, which the stylesheets do arithmetic on, and its colors and
+//     type as references to the system's properties, which follow the theme.
+//
+// Nothing here reads a design system's package. The Material theme's file is
+// written from Google's by scripts/extract-material-theme.mjs.
+
+@use 'sass:map';
+@use 'sass:math';
+@use 'theme-values' as values;
+@forward 'theme-values';
+
+// The level, 0 to 5, for an elevation given either as that number or as a height
+// (the theme's own: spyne-elevation-level1 is level 1's, and so on).
+@function elevation-level($elevation) {
+  @if math.is-unitless($elevation) {
+    @return $elevation;
+  }
+
+  @for $level from 0 through 5 {
+    @if map.get(values.$sys-static, 'spyne-elevation-level#{$level}') ==
+      $elevation
+    {
+      @return $level;
+    }
+  }
+
+  @error 'No elevation level is #{$elevation} high.';
+}
+
+// The box-shadow for an elevation, given as a level (0 to 5) or as a height.
+//
+// A theme's value for a level is only its number or height. The shadow is drawn
+// here from that number, as @material/web's elevation element draws it: a key
+// shadow at 30% of the shadow color and an ambient shadow at 15%
+// (elevation/internal/_elevation.scss, `.shadow::before` and `.shadow::after`).
+// This function does the same arithmetic at build time and returns both layers as
+// one box-shadow value, so a plain element can carry it. The color stays a
+// reference to --spyne-color-shadow.
+//
+// `$strength` is a share of those two percentages: 1 is the full shadow, and what
+// every caller but one asks for. A lower number is a lighter shadow of the same
+// shape. It is how a shadow is made lighter here; the shadow color is not, because
+// it is one color for every shadow in both schemes, and anything lighter than
+// black shows as a pale haze on a dark surface.
+@function elevation-shadow($elevation, $strength: 1) {
+  $level: elevation-level($elevation);
+
+  @if $level <= 0 {
+    @return none;
+  }
+
+  $key-y: math.clamp(0, $level, 1) + math.clamp(0, $level - 3, 1) + 2 *
+    math.clamp(0, $level - 4, 1);
+  $key-blur: 2 * math.clamp(0, $level, 1) + math.clamp(0, $level - 2, 1) +
+    math.clamp(0, $level - 4, 1);
+
+  $ambient-y: math.clamp(0, $level, 1) + math.clamp(0, $level - 1, 1) + 2 *
+    math.clamp(0, $level - 2, 3);
+  $ambient-blur: 3 * math.clamp(0, $level, 2) + 2 * math.clamp(0, $level - 2, 3);
+  $ambient-spread: math.clamp(0, $level, 4) + 2 * math.clamp(0, $level - 4, 1);
+
+  $key-color: color-mix(
+    in srgb,
+    var(--spyne-color-shadow) #{30% * $strength},
+    transparent
+  );
+  $ambient-color: color-mix(
+    in srgb,
+    var(--spyne-color-shadow) #{15% * $strength},
+    transparent
+  );
+
+  @return (
+    0 #{$key-y}px #{$key-blur}px 0 $key-color,
+    0 #{$ambient-y}px #{$ambient-blur}px #{$ambient-spread}px $ambient-color
+  );
+}

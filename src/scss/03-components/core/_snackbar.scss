@@ -1,0 +1,154 @@
+// Material snackbar.
+//
+// Values are read at build time from Google's snackbar tokens (@material/web 2.5.0,
+// tokens/versions/latest) through themes/material.theme.json. Placement and motion follow
+// m3.material.io (Snackbar, guidelines; Transitions), read 2026-11-17, and are marked
+// where they are used.
+//
+// The markup is two views: #snackbar-host, an empty region that is always
+// there, and .spyne-snackbar, added when the Material channel shows one and gone
+// when its time is up. Nothing here decides when; that is the channel.
+
+@use 'sass:map';
+@use 'sass:math';
+@use '../../00-spynejs-design-system/tokens/theme';
+
+$t: theme.$snackbar;
+
+@mixin styles {
+  main#app {
+    // "At the bottom of a UI, in front of the main content", a fixed distance from
+    // the leading, trailing and bottom edges; centred in a wider layout.
+    #snackbar-host {
+      position: fixed;
+      z-index: 1100; // in front of the header (1000) and the drawer (999)
+      inset-inline: 16px;
+      inset-block-end: 16px;
+      display: flex;
+      justify-content: center;
+      // The region itself is empty space: it must not take clicks meant for the page.
+      pointer-events: none;
+    }
+
+    .spyne-snackbar {
+      display: flex;
+      align-items: center;
+      box-sizing: border-box;
+      min-block-size: map.get($t, 'with-single-line-container-height');
+      inline-size: fit-content;
+      max-inline-size: min(100%, 600px);
+      padding: 14px 16px;
+      border-radius: map.get($t, 'container-shape');
+      background: map.get($t, 'container-color');
+      box-shadow: theme.elevation-shadow(map.get($t, 'container-elevation'));
+      color: map.get($t, 'supporting-text-color');
+      pointer-events: auto;
+      // "A snackbar at the bottom of the screen expands upwards." It is revealed from
+      // its bottom edge; the fade is kept very short, as Material asks of anything
+      // that arrives over other content. 250ms and 50ms are Material's medium1 and
+      // short1 durations; the page gives no numbers. The reveal does not hold its
+      // last frame: a clip left in place would cut off the shadow.
+      animation: spyne-snackbar-fade 150ms linear both;
+    }
+
+    .spyne-snackbar__text {
+      margin: 0;
+      color: inherit;
+      font-family: map.get($t, 'supporting-text-font'), system-ui, sans-serif;
+      font-size: map.get($t, 'supporting-text-size');
+      line-height: map.get($t, 'supporting-text-line-height');
+      font-weight: map.get($t, 'supporting-text-weight');
+      letter-spacing: map.get($t, 'supporting-text-tracking');
+    }
+
+    // Reduced motion: Material asks for "subtle fades instead of intense sliding
+    // or scaling animations" (Transitions, applying transitions). The snackbar
+    // does not expand; it fades in, quickly (100ms, the short2 duration).
+    // The action: one button at the snackbar's end, in the color the snackbar's
+    // own surface gives a thing to press. With it, the space at that end is the
+    // button's own.
+    .spyne-snackbar:has(.spyne-snackbar__action) {
+      padding-block: 6px;
+      padding-inline-end: 8px;
+    }
+
+    .spyne-snackbar__action {
+      --_layer: transparent;
+
+      flex: none;
+      box-sizing: border-box;
+      // 36px tall, which with 6px over and under is the snackbar's 48px; 8px
+      // from the words, and 12px at each side of its own. Material's specs give
+      // a snackbar's action no sizes of its own on the web: chosen here.
+      min-block-size: 36px;
+      margin: 0 0 0 8px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: var(--spyne-radius-full);
+      background-color: transparent;
+      background-image: linear-gradient(var(--_layer), var(--_layer));
+      color: map.get($t, 'action-label-text-color');
+      font-family: map.get($t, 'action-label-text-font'), system-ui, sans-serif;
+      font-size: map.get($t, 'action-label-text-size');
+      line-height: map.get($t, 'action-label-text-line-height');
+      font-weight: map.get($t, 'action-label-text-weight');
+      letter-spacing: map.get($t, 'action-label-text-tracking');
+      white-space: nowrap;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+
+      &:dir(rtl) {
+        margin: 0 8px 0 0;
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          --_layer: #{color-mix(
+              in srgb,
+              map.get($t, 'action-hover-state-layer-color')
+                math.percentage(map.get($t, 'action-hover-state-layer-opacity')),
+              transparent
+            )};
+        }
+      }
+
+      &:focus-visible {
+        --_layer: #{color-mix(
+            in srgb,
+            map.get($t, 'action-focus-state-layer-color')
+              math.percentage(map.get($t, 'action-focus-state-layer-opacity')),
+            transparent
+          )};
+
+        outline: 3px solid map.get($t, 'action-label-text-color');
+        outline-offset: -3px;
+      }
+
+      &:active {
+        --_layer: #{color-mix(
+            in srgb,
+            map.get($t, 'action-pressed-state-layer-color')
+              math.percentage(map.get($t, 'action-pressed-state-layer-opacity')),
+            transparent
+          )};
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spyne-snackbar {
+        animation: spyne-snackbar-fade var(--spyne-motion-duration-short2)
+          linear both;
+      }
+    }
+  }
+
+  @keyframes spyne-snackbar-fade {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+}

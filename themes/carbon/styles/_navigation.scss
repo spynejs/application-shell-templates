@@ -1,0 +1,16 @@
+// The navigation drawer, as Carbon draws its side navigation.
+//
+// The theme's values make a destination 40px high and square, and mark the one
+// you are on with a quiet surface in place of a colored shape. Left for here:
+// the line at that destination's leading edge, and its heavier words.
+
+@mixin styles {
+  main#app #menu-drawer a.spyne-nav.selected {
+    box-shadow: inset 3px 0 0 var(--spyne-color-accent-text);
+    font-weight: 600;
+
+    &:dir(rtl) {
+      box-shadow: inset -3px 0 0 var(--spyne-color-accent-text);
+    }
+  }
+}

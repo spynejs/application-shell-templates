@@ -1,0 +1,26 @@
+// Chips, as Carbon draws its tags.
+//
+// The theme's values make a chip fully round, with no line round it, and a chip
+// that is chosen dark with light words. A chip here is something to press, so it
+// is Carbon's larger tag, 32px high, and not the 24px one that only labels.
+//
+// Left for here: a chip's own quiet surface, which the core leaves clear, its
+// smaller words, the room at its sides, and its smaller icon.
+
+@mixin styles {
+  main#app {
+    .spyne-chip {
+      gap: 4px;
+      padding: 0 12px;
+      background-color: var(--spyne-color-surface-5);
+      font-size: 0.75rem;
+      line-height: 1rem;
+      letter-spacing: 0.02rem;
+
+      .spyne-icon {
+        inline-size: 16px;
+        block-size: 16px;
+      }
+    }
+  }
+}

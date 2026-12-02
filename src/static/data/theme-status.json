@@ -1,0 +1,219 @@
+{
+  "theme": {
+    "name": "carbon",
+    "label": "Carbon-based"
+  },
+  "default": "carbon",
+  "components": [
+    {
+      "id": "button",
+      "label": "Button",
+      "group": "Actions",
+      "status": "themed"
+    },
+    {
+      "id": "button-group",
+      "label": "Button group",
+      "group": "Actions",
+      "status": "themed"
+    },
+    {
+      "id": "icon-button",
+      "label": "Icon button",
+      "group": "Actions",
+      "status": "themed"
+    },
+    {
+      "id": "fab",
+      "label": "Floating action button",
+      "group": "Actions",
+      "pack": "material",
+      "status": "disabled",
+      "reason": "It belongs to the material pack, which this theme does not use."
+    },
+    {
+      "id": "badge",
+      "label": "Badge",
+      "group": "Communication",
+      "status": "themed"
+    },
+    {
+      "id": "progress",
+      "label": "Progress",
+      "group": "Communication",
+      "status": "themed"
+    },
+    {
+      "id": "snackbar",
+      "label": "Snackbar",
+      "group": "Communication",
+      "status": "themed"
+    },
+    {
+      "id": "tooltip",
+      "label": "Tooltip",
+      "group": "Communication",
+      "status": "themed"
+    },
+    {
+      "id": "card",
+      "label": "Card",
+      "group": "Containment",
+      "status": "themed"
+    },
+    {
+      "id": "carousel",
+      "label": "Carousel",
+      "group": "Containment",
+      "status": "themed"
+    },
+    {
+      "id": "dialog",
+      "label": "Dialog",
+      "group": "Containment",
+      "status": "themed"
+    },
+    {
+      "id": "sheet",
+      "label": "Sheet",
+      "group": "Containment",
+      "status": "themed"
+    },
+    {
+      "id": "list",
+      "label": "List and divider",
+      "group": "Containment",
+      "status": "themed"
+    },
+    {
+      "id": "accordion",
+      "label": "Accordion",
+      "group": "Containment",
+      "status": "themed"
+    },
+    {
+      "id": "table",
+      "label": "Table",
+      "group": "Containment",
+      "status": "themed"
+    },
+    {
+      "id": "app-bar",
+      "label": "App bar",
+      "group": "Navigation",
+      "status": "themed"
+    },
+    {
+      "id": "navigation-drawer",
+      "label": "Navigation drawer",
+      "group": "Navigation",
+      "status": "themed"
+    },
+    {
+      "id": "navigation-bar",
+      "label": "Navigation bar",
+      "group": "Navigation",
+      "pack": "material",
+      "status": "disabled",
+      "reason": "It belongs to the material pack, which this theme does not use."
+    },
+    {
+      "id": "navigation-rail",
+      "label": "Navigation rail",
+      "group": "Navigation",
+      "pack": "material",
+      "status": "disabled",
+      "reason": "It belongs to the material pack, which this theme does not use."
+    },
+    {
+      "id": "tabs",
+      "label": "Tabs",
+      "group": "Navigation",
+      "status": "themed"
+    },
+    {
+      "id": "search",
+      "label": "Search",
+      "group": "Navigation",
+      "status": "themed"
+    },
+    {
+      "id": "checkbox",
+      "label": "Checkbox",
+      "group": "Selection",
+      "status": "themed"
+    },
+    {
+      "id": "radio",
+      "label": "Radio button",
+      "group": "Selection",
+      "status": "themed"
+    },
+    {
+      "id": "switch",
+      "label": "Switch",
+      "group": "Selection",
+      "status": "themed"
+    },
+    {
+      "id": "chips",
+      "label": "Chips",
+      "group": "Selection",
+      "status": "themed"
+    },
+    {
+      "id": "slider",
+      "label": "Slider",
+      "group": "Selection",
+      "status": "themed"
+    },
+    {
+      "id": "menu",
+      "label": "Menu",
+      "group": "Selection",
+      "status": "themed"
+    },
+    {
+      "id": "date-picker",
+      "label": "Date picker",
+      "group": "Selection",
+      "status": "themed"
+    },
+    {
+      "id": "text-field",
+      "label": "Text field",
+      "group": "Text inputs",
+      "status": "themed"
+    },
+    {
+      "id": "select",
+      "label": "Select",
+      "group": "Text inputs",
+      "status": "themed"
+    },
+    {
+      "id": "icon",
+      "label": "Icon",
+      "group": "Others",
+      "status": "themed"
+    },
+    {
+      "id": "focus",
+      "label": "Focus indicator",
+      "group": "Others",
+      "status": "themed"
+    },
+    {
+      "id": "footer-links",
+      "label": "Footer links",
+      "group": "Others",
+      "status": "themed"
+    },
+    {
+      "id": "skip-link",
+      "label": "Skip link",
+      "group": "Others",
+      "status": "themed"
+    }
+  ]
+}

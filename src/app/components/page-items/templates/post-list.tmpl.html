@@ -1,0 +1,25 @@
+<div class="spyne-page-item--post-list">
+  <h2 class="spyne-post-list-title">{{title}}</h2>
+  <ol class="spyne-post-list">
+    {{#posts}}
+    <li class="spyne-post-row">
+      <span class="spyne-post-date">{{date}}</span>
+      <div class="spyne-post-main">
+        <h3 class="spyne-post-title">
+          <a
+            class="spyne-post-link"
+            data-channel="ROUTE"
+            data-event-prevent-default="true"
+            data-page-id="{{attrPageId}}"
+            data-topic-id="{{attrTopicId}}"
+            data-end-route="true"
+            href="{{href}}"
+            >{{title}}</a
+          >
+        </h3>
+        <p class="spyne-post-excerpt">{{excerpt}}</p>
+      </div>
+    </li>
+    {{/posts}}
+  </ol>
+</div>

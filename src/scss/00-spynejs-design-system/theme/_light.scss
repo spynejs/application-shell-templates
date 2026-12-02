@@ -1,0 +1,29 @@
+// Light theme.
+//
+// Emitted on `main#app` by `theme-vars`. It carries, in this order:
+//   1. the Material system tokens that do not change with the colour scheme
+//      (typeface, type scale, shape, motion, state, elevation), under their
+//      neutral names (--spyne-type-*, --spyne-radius-*, ...),
+//   2. the Material colour roles for the light scheme, under theirs
+//      (--spyne-color-*), and the two roles defined from them,
+//   3. Google's names for all of those, each a reference to its neutral name,
+//   4. the bridge: the Shell's variable names, defined from those roles,
+//   5. the few Shell values that have no Material role.
+// Sources: themes/material.theme.json and theme/_bridge.scss.
+
+@use 'sass:map';
+@use '../tokens/theme';
+@use 'bridge';
+
+// The Shell's own status roles come first, so that a theme which gives a status
+// role of its own (--spyne-color-success and the rest) stands over the Shell's.
+$light-theme: map.merge(
+  map.merge(
+    bridge.$kept-light,
+    map.merge(
+      map.merge(theme.$sys-static, theme.$sys-color-light),
+      map.merge(theme.$sys-color-derived, theme.$sys-alias)
+    )
+  ),
+  bridge.$bridge
+);

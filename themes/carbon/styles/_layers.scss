@@ -1,0 +1,26 @@
+// The Carbon-based theme's own two colors, which are not roles of the list.
+//
+// Carbon's surfaces are layers: what stands on the first layer is the second,
+// which in its light theme is white again and in its dark theme a lighter gray.
+// The role list has one ladder of surfaces, from the page's toward the text's,
+// and no step of it is "the surface on a surface" in both schemes. So this theme
+// keeps that color itself, as a custom property of its own, and the styles here
+// read it wherever something stands on a page item: a card, a field, a table's
+// row, a search bar.
+//
+// Its secondary button is the same case: a dark gray in the light theme and a
+// mid gray in the dark one, under white words in both.
+//
+// Both are Carbon's values: layer-02 and button-secondary, in White and Gray 100.
+
+@mixin styles {
+  main#app {
+    --carbon-layer-02: #ffffff;
+    --carbon-secondary: #393939;
+
+    &[data-theme='dark'] {
+      --carbon-layer-02: #393939;
+      --carbon-secondary: #6f6f6f;
+    }
+  }
+}

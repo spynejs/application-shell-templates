@@ -1,0 +1,65 @@
+// Motion between pages: one page fades out, and then the next fades in.
+//
+// Every move is drawn the same way, whatever kind it is. The channel that names
+// the kind (CHANNEL_TEMPLATE_UI: 'top-level', 'forward', 'backward') and the
+// stage that writes it on the element that holds the pages
+// (data-page-transition) are as they were, and nothing here reads the kind: it
+// is there for a theme that wants a move down a level to look different from a
+// move between destinations.
+//
+// The order. A page that is leaving carries .is-leaving (the page view sets it on
+// the route change). It is removed when the channel says its time is up, and
+// until then the arriving page, which is already in the document after it, is
+// not displayed. So the two are never seen together, and the arriving page's
+// fade begins when it is first displayed.
+//
+// The wait is the channel's (CHANNEL_TEMPLATE_UI, pageExitDuration); nothing here
+// keeps time. The channel counts 120ms from the frame in which the exit below
+// starts, and the exit takes 100ms of it.
+//
+// Reduced motion: the fades stay. They move nothing, and a jump cut, one screen
+// replacing another with nothing between, is what the setting does not ask for.
+
+$exit: 100ms;
+$enter: 150ms;
+
+@mixin styles {
+  main#app {
+    .spyne-page-view,
+    #page-404 {
+      animation: spyne-page-enter $enter linear both;
+    }
+
+    :is(.spyne-page-view, #page-404).is-leaving {
+      animation: spyne-page-exit $exit linear both;
+      // It is on its way out: it takes no clicks.
+      pointer-events: none;
+    }
+
+    // The page arriving after a leaving page waits its turn.
+    :is(.spyne-page-view, #page-404).is-leaving
+      ~ :is(.spyne-page-view, #page-404) {
+      display: none;
+    }
+  }
+
+  @keyframes spyne-page-exit {
+    from {
+      opacity: 1;
+    }
+
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes spyne-page-enter {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+}

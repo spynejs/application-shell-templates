@@ -1,0 +1,1086 @@
+// Material 3 system tokens, read from Google's Sass at build time.
+//
+// Source: @material/web 2.5.0 (Apache-2.0). This is the only file in the Shell that
+// reads that package. Nothing here is a hand-typed Material value: every colour,
+// corner, type style, duration and opacity below is whatever Google's token modules
+// declare.
+//
+// The package ships two token sets. Every value below comes from the newer one,
+// tokens/versions/latest/sass ("Google Material 3, Version 34.0.21"), which carries
+// the Material 3 Expressive values. The older set (v0_192) is read through the
+// package's index for one thing only: Google's lists of the tokens it supports on
+// the web, which decide the colour, typeface and type-style names emitted here.
+//
+// The maps are keyed by custom-property name without the leading `--`, the same
+// shape as the Shell's theme maps, so `theme-vars` emits them unchanged. The names
+// are the Shell's neutral ones ("Neutral names", below):
+//   Google's md-sys-color-primary  ->  spyne-color-accent  ->  --spyne-color-accent
+// Google's own names follow @material/web's docs/theming: --md-sys-color-*,
+// --md-sys-shape-corner-*, --md-sys-typescale-*, --md-ref-typeface-*. Its web code
+// does not publish motion, state or elevation as custom properties; those three
+// sets are named here under the same pattern (--md-sys-motion-*, --md-sys-state-*,
+// --md-sys-elevation-*). Each of Google's names is still emitted, as a reference
+// to its neutral one (`$sys-alias`).
+
+@use 'sass:list';
+@use 'sass:map';
+@use 'sass:math';
+@use 'sass:meta';
+@use 'sass:string';
+@use '@material/web/tokens';
+@use '@material/web/tokens/versions/latest/sass/md-comp-button' as latest-button;
+@use '@material/web/tokens/versions/latest/sass/md-comp-button-meta' as
+  latest-button-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-button-elevated' as
+  latest-button-elevated;
+@use '@material/web/tokens/versions/latest/sass/md-comp-button-elevated-meta' as
+  latest-button-elevated-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-button-filled' as
+  latest-button-filled;
+@use '@material/web/tokens/versions/latest/sass/md-comp-button-filled-meta' as
+  latest-button-filled-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-button-outlined' as
+  latest-button-outlined;
+@use '@material/web/tokens/versions/latest/sass/md-comp-button-outlined-meta' as
+  latest-button-outlined-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-button-text' as
+  latest-button-text;
+@use '@material/web/tokens/versions/latest/sass/md-comp-button-text-meta' as
+  latest-button-text-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-button-tonal' as
+  latest-button-tonal;
+@use '@material/web/tokens/versions/latest/sass/md-comp-button-tonal-meta' as
+  latest-button-tonal-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-button-xsmall' as
+  latest-button-xsmall;
+@use '@material/web/tokens/versions/latest/sass/md-comp-button-small' as
+  latest-button-small;
+@use '@material/web/tokens/versions/latest/sass/md-comp-button-medium' as
+  latest-button-medium;
+@use '@material/web/tokens/versions/latest/sass/md-comp-button-large' as
+  latest-button-large;
+@use '@material/web/tokens/versions/latest/sass/md-comp-button-xlarge' as
+  latest-button-xlarge;
+@use '@material/web/tokens/versions/latest/sass/md-comp-navigation-drawer' as
+  latest-drawer;
+@use '@material/web/tokens/versions/latest/sass/md-comp-navigation-drawer-meta'
+  as latest-drawer-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-nav-rail-collapsed' as
+  latest-nav-rail-collapsed;
+@use '@material/web/tokens/versions/latest/sass/md-comp-nav-rail-collapsed-meta'
+  as latest-nav-rail-collapsed-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-nav-rail-item' as
+  latest-nav-rail-item;
+@use '@material/web/tokens/versions/latest/sass/md-comp-nav-rail-item-meta' as
+  latest-nav-rail-item-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-nav-rail-item-vertical'
+  as latest-nav-rail-item-vertical;
+@use '@material/web/tokens/versions/latest/sass/md-comp-nav-bar' as
+  latest-nav-bar;
+@use '@material/web/tokens/versions/latest/sass/md-comp-nav-bar-meta' as
+  latest-nav-bar-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-nav-bar-item-vertical'
+  as latest-nav-bar-item-vertical;
+@use '@material/web/tokens/versions/latest/sass/md-comp-scrim' as latest-scrim;
+@use '@material/web/tokens/versions/latest/sass/md-comp-elevated-card' as
+  latest-elevated-card;
+@use '@material/web/tokens/versions/latest/sass/md-comp-elevated-card-meta' as
+  latest-elevated-card-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-outlined-card' as
+  latest-outlined-card;
+@use '@material/web/tokens/versions/latest/sass/md-comp-outlined-card-meta' as
+  latest-outlined-card-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-icon-button-small' as
+  latest-icon-button-small;
+@use '@material/web/tokens/versions/latest/sass/md-comp-icon-button-small-meta'
+  as latest-icon-button-small-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-icon-button-standard' as
+  latest-icon-button-standard;
+@use '@material/web/tokens/versions/latest/sass/md-comp-icon-button-standard-meta'
+  as latest-icon-button-standard-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-outlined-text-field' as
+  latest-outlined-text-field;
+@use '@material/web/tokens/versions/latest/sass/md-comp-outlined-text-field-meta'
+  as latest-outlined-text-field-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-app-bar' as
+  latest-app-bar;
+@use '@material/web/tokens/versions/latest/sass/md-comp-app-bar-meta' as
+  latest-app-bar-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-app-bar-small' as
+  latest-app-bar-small;
+@use '@material/web/tokens/versions/latest/sass/md-comp-app-bar-small-meta' as
+  latest-app-bar-small-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-snackbar' as
+  latest-snackbar;
+@use '@material/web/tokens/versions/latest/sass/md-comp-snackbar-meta' as
+  latest-snackbar-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-list' as latest-list;
+@use '@material/web/tokens/versions/latest/sass/md-comp-list-meta' as
+  latest-list-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-divider' as
+  latest-divider;
+@use '@material/web/tokens/versions/latest/sass/md-comp-divider-meta' as
+  latest-divider-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-secondary-navigation-tab'
+  as latest-secondary-tab;
+@use '@material/web/tokens/versions/latest/sass/md-comp-secondary-navigation-tab-meta'
+  as latest-secondary-tab-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-extended-fab-small' as
+  latest-extended-fab-small;
+@use '@material/web/tokens/versions/latest/sass/md-comp-extended-fab-small-meta'
+  as latest-extended-fab-small-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-extended-fab-primary-container'
+  as latest-extended-fab-color;
+@use '@material/web/tokens/versions/latest/sass/md-comp-extended-fab-primary-container-meta'
+  as latest-extended-fab-color-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-plain-tooltip' as
+  latest-plain-tooltip;
+@use '@material/web/tokens/versions/latest/sass/md-comp-plain-tooltip-meta' as
+  latest-plain-tooltip-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-checkbox' as
+  latest-checkbox;
+@use '@material/web/tokens/versions/latest/sass/md-comp-checkbox-meta' as
+  latest-checkbox-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-radio-button' as
+  latest-radio-button;
+@use '@material/web/tokens/versions/latest/sass/md-comp-radio-button-meta' as
+  latest-radio-button-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-switch' as latest-switch;
+@use '@material/web/tokens/versions/latest/sass/md-comp-switch-meta' as
+  latest-switch-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-filled-text-field' as
+  latest-filled-text-field;
+@use '@material/web/tokens/versions/latest/sass/md-comp-filled-text-field-meta'
+  as latest-filled-text-field-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-outlined-select' as
+  latest-outlined-select;
+@use '@material/web/tokens/versions/latest/sass/md-comp-outlined-select-meta' as
+  latest-outlined-select-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-slider' as latest-slider;
+@use '@material/web/tokens/versions/latest/sass/md-comp-slider-meta' as
+  latest-slider-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-icon-button-filled' as
+  latest-icon-button-filled;
+@use '@material/web/tokens/versions/latest/sass/md-comp-icon-button-filled-meta'
+  as latest-icon-button-filled-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-icon-button-tonal' as
+  latest-icon-button-tonal;
+@use '@material/web/tokens/versions/latest/sass/md-comp-icon-button-tonal-meta'
+  as latest-icon-button-tonal-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-icon-button-outlined' as
+  latest-icon-button-outlined;
+@use '@material/web/tokens/versions/latest/sass/md-comp-icon-button-outlined-meta'
+  as latest-icon-button-outlined-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-assist-chip' as
+  latest-assist-chip;
+@use '@material/web/tokens/versions/latest/sass/md-comp-assist-chip-meta' as
+  latest-assist-chip-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-filter-chip' as
+  latest-filter-chip;
+@use '@material/web/tokens/versions/latest/sass/md-comp-filter-chip-meta' as
+  latest-filter-chip-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-progress-indicator' as
+  latest-progress-indicator;
+@use '@material/web/tokens/versions/latest/sass/md-comp-progress-indicator-meta'
+  as latest-progress-indicator-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-progress-indicator-linear'
+  as latest-progress-indicator-linear;
+@use '@material/web/tokens/versions/latest/sass/md-comp-progress-indicator-linear-meta'
+  as latest-progress-indicator-linear-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-progress-indicator-circular'
+  as latest-progress-indicator-circular;
+@use '@material/web/tokens/versions/latest/sass/md-comp-progress-indicator-circular-meta'
+  as latest-progress-indicator-circular-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-data-table' as
+  latest-data-table;
+@use '@material/web/tokens/versions/latest/sass/md-comp-data-table-meta' as
+  latest-data-table-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-dialog' as latest-dialog;
+@use '@material/web/tokens/versions/latest/sass/md-comp-dialog-meta' as
+  latest-dialog-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-menu' as latest-menu;
+@use '@material/web/tokens/versions/latest/sass/md-comp-menu-meta' as
+  latest-menu-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-badge' as latest-badge;
+@use '@material/web/tokens/versions/latest/sass/md-comp-badge-meta' as
+  latest-badge-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-search-bar' as
+  latest-search-bar;
+@use '@material/web/tokens/versions/latest/sass/md-comp-search-bar-meta' as
+  latest-search-bar-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-search-view' as
+  latest-search-view;
+@use '@material/web/tokens/versions/latest/sass/md-comp-search-view-meta' as
+  latest-search-view-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-sheet-bottom' as
+  latest-sheet-bottom;
+@use '@material/web/tokens/versions/latest/sass/md-comp-sheet-bottom-meta' as
+  latest-sheet-bottom-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-sheet-side' as
+  latest-sheet-side;
+@use '@material/web/tokens/versions/latest/sass/md-comp-sheet-side-meta' as
+  latest-sheet-side-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-carousel-item' as
+  latest-carousel-item;
+@use '@material/web/tokens/versions/latest/sass/md-comp-carousel-item-meta' as
+  latest-carousel-item-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-date-picker-docked' as
+  latest-date-picker-docked;
+@use '@material/web/tokens/versions/latest/sass/md-comp-date-picker-docked-meta'
+  as latest-date-picker-docked-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-button-group-connected-small'
+  as latest-button-group-connected;
+@use '@material/web/tokens/versions/latest/sass/md-comp-button-group-connected-small-meta'
+  as latest-button-group-connected-meta;
+@use '@material/web/tokens/versions/latest/sass/md-comp-scrim-meta' as
+  latest-scrim-meta;
+@use '@material/web/tokens/versions/latest/sass/md-ref-typeface' as
+  latest-typeface;
+@use '@material/web/tokens/versions/latest/sass/md-sys-color' as latest-color;
+@use '@material/web/tokens/versions/latest/sass/md-sys-color__dark' as
+  latest-color-dark;
+@use '@material/web/tokens/versions/latest/sass/md-sys-elevation' as
+  latest-elevation;
+@use '@material/web/tokens/versions/latest/sass/md-sys-motion' as latest-motion;
+@use '@material/web/tokens/versions/latest/sass/md-sys-shape' as latest-shape;
+@use '@material/web/tokens/versions/latest/sass/md-sys-state' as latest-state;
+@use '@material/web/tokens/versions/latest/sass/md-sys-state-focus-indicator' as
+  latest-focus-indicator;
+@use '@material/web/tokens/versions/latest/sass/md-sys-typescale' as
+  latest-typescale;
+@use '@material/web/tokens/versions/latest/sass/md-sys-typescale-meta' as
+  latest-typescale-meta;
+@use '@material/web/tokens/versions/latest/sass/md-sys-typescale-emphasized' as
+  latest-typescale-emphasized;
+@use '@material/web/tokens/versions/latest/sass/md-sys-typescale-emphasized-meta'
+  as latest-typescale-emphasized-meta;
+
+@function _starts-with($text, $start) {
+  @return string.index($text, $start) == 1;
+}
+
+@function _ends-with($text, $end) {
+  $from: string.length($text) - string.length($end) + 1;
+  @return $from > 0 and string.slice($text, $from) == $end;
+}
+
+// Prefix every key of a token map; drop nulls and, where a list of tokens is given,
+// anything outside it. The lists are Google's own: the tokens the package says it
+// supports on the web.
+@function _named($values, $prefix, $supported: null) {
+  $named: ();
+  @each $token, $value in $values {
+    $keep: $supported == null or list.index($supported, $token) != null;
+    @if $value != null and $keep {
+      $named: map.set($named, '#{$prefix}#{$token}', $value);
+    }
+  }
+  @return $named;
+}
+
+// Neutral names.
+//
+// The Shell's styles read a closed list of roles under names that belong to no
+// design system: --spyne-color-accent, --spyne-type-body-large-size, --spyne-radius-medium.
+// This file is where Google's names become those. `$color-roles` gives each
+// Material colour role its neutral name. A Material role that is not in it has no
+// neutral name: it is emitted under Google's own, for the Material styles alone.
+$color-roles: (
+  'surface': 'surface',
+  'surface-container-lowest': 'surface-1',
+  'surface-container-low': 'surface-2',
+  'surface-container': 'surface-3',
+  'surface-container-high': 'surface-4',
+  'surface-container-highest': 'surface-5',
+  'inverse-surface': 'surface-inverse',
+  'scrim': 'scrim',
+  'shadow': 'shadow',
+  'on-surface': 'text',
+  'on-surface-variant': 'text-muted',
+  'inverse-on-surface': 'text-inverse',
+  'outline-variant': 'border',
+  'outline': 'border-strong',
+  'primary': 'accent',
+  'on-primary': 'on-accent',
+  'primary-container': 'accent-container',
+  'on-primary-container': 'on-accent-container',
+  'secondary': 'accent-2',
+  'on-secondary': 'on-accent-2',
+  'secondary-container': 'accent-2-container',
+  'on-secondary-container': 'on-accent-2-container',
+  'tertiary': 'accent-3',
+  'on-tertiary': 'on-accent-3',
+  'tertiary-container': 'accent-3-container',
+  'on-tertiary-container': 'on-accent-3-container',
+  'error': 'danger',
+  'on-error': 'on-danger',
+  'error-container': 'danger-container',
+  'on-error-container': 'on-danger-container',
+);
+
+// The other sets are renamed by family, every token of one the same way. The
+// order matters: a typeface's weights are tried before its fonts.
+$_families: (
+  'md-ref-typeface-weight-': 'spyne-font-weight-',
+  'md-ref-typeface-': 'spyne-font-',
+  'md-sys-typescale-': 'spyne-type-',
+  'md-sys-shape-corner-': 'spyne-radius-',
+  'md-sys-motion-': 'spyne-motion-',
+  'md-sys-state-': 'spyne-state-',
+  'md-sys-elevation-': 'spyne-elevation-',
+);
+
+// The neutral name of one of Google's custom properties, both without the
+// leading `--`. A name that has none comes back as it is.
+@function role-name($name) {
+  @if _starts-with($name, 'md-sys-color-') {
+    $role: map.get($color-roles, string.slice($name, 14));
+    @return if($role != null, 'spyne-color-#{$role}', $name);
+  }
+
+  @each $from, $to in $_families {
+    @if _starts-with($name, $from) {
+      @return '#{$to}#{string.slice($name, string.length($from) + 1)}';
+    }
+  }
+
+  @return $name;
+}
+
+// A value that is a reference to one of Google's properties, as a reference to
+// its neutral name. Any other value comes back as it is.
+// The accent does two jobs, and the list has a role for each: `accent` is a
+// surface that holds something (a filled button, a switch's track), and
+// `accent-text` is the accent as words, an icon or a line on some other surface
+// (a text button's label, a tab's indicator, a field's outline in focus).
+// Material has one role for both, `primary`. Which job a component's token does
+// is read from its name: a container, a track or a handle is a surface, and
+// anything else, an outline among them, is words or a line.
+@function _accent-job($key) {
+  @if $key == null or string.index($key, 'outline') != null {
+    @return 'spyne-color-accent-text';
+  }
+
+  @each $surface in ('container', 'track', 'handle') {
+    @if string.index($key, $surface) != null {
+      @return 'spyne-color-accent';
+    }
+  }
+
+  @return 'spyne-color-accent-text';
+}
+
+@function _neutral($value, $key: null) {
+  @if meta.type-of($value) != 'string' {
+    @return $value;
+  }
+
+  $text: '#{$value}';
+  @if not
+    _starts-with($text, 'var(--md-') or not
+    _ends-with($text, ')') or
+    string.index($text, ',') !=
+    null
+  {
+    @return $value;
+  }
+
+  $name: string.slice($text, 7, -2);
+  $to: role-name($name);
+
+  // A component's token that takes the accent takes it for one of its two jobs.
+  @if $to == 'spyne-color-accent' and $key != null {
+    $to: _accent-job($key);
+  }
+
+  @return if($to == $name, $value, string.unquote('var(--#{$to})'));
+}
+
+// A map of Google's properties under their neutral names, with every reference
+// in its values renamed the same way.
+@function _roles($named) {
+  $roles: ();
+  @each $name, $value in $named {
+    $roles: map.set($roles, role-name($name), _neutral($value));
+  }
+  @return $roles;
+}
+
+// Google's name for each property that has a neutral one, as a reference to it:
+//   md-sys-color-primary  ->  var(--spyne-color-accent)
+// The Shell's styles do not read these. They are emitted so that anything written
+// against Google's names still follows the theme.
+@function _aliases($named) {
+  $aliases: ();
+  @each $name, $value in $named {
+    $to: role-name($name);
+    @if $to != $name {
+      $aliases: map.set($aliases, $name, string.unquote('var(--#{$to})'));
+    }
+  }
+  @return $aliases;
+}
+
+// Colour roles, one map per scheme.
+$_color-light: _named(
+  meta.module-variables(latest-color),
+  'md-sys-color-',
+  tokens.$md-sys-color-supported-tokens
+);
+
+$_color-dark: _named(
+  meta.module-variables(latest-color-dark),
+  'md-sys-color-',
+  tokens.$md-sys-color-supported-tokens
+);
+
+$sys-color-light: _roles($_color-light);
+$sys-color-dark: _roles($_color-dark);
+
+// Three roles of the list that Material has no token for, each given the Material
+// role that does its job: the accent as words or a line (Material's is one role), the focus indicator's colour (Google's focus tokens
+// name `secondary`) and a filled field's container.
+$sys-color-derived: (
+  // Material's accent is one role: its words and lines are the accent itself.
+  'spyne-color-accent-text': var(--spyne-color-accent),
+  'spyne-color-focus-ring': var(--spyne-color-accent-2),
+  'spyne-color-field': var(--spyne-color-surface-5)
+);
+
+// Type styles: the properties Google supports on the web (font, size, line height,
+// weight), plus the letter spacing the newer set adds. Its variable-font axes are
+// left out: the Shell ships static Roboto. Each value is taken in the form the set's
+// companion module gives it, which keeps a font or weight as a reference to its
+// typeface token (var(--md-ref-typeface-plain)) instead of flattening it to "Roboto".
+$_typescale: ();
+$_typescale-references: meta.module-variables(latest-typescale-meta);
+@each $token, $value in meta.module-variables(latest-typescale) {
+  $supported: list.index(tokens.$md-sys-typescale-supported-tokens, $token) !=
+    null;
+  @if $supported or _ends-with($token, '-tracking') {
+    $reference: map.get($_typescale-references, '#{$token}--resolved');
+    $_typescale: map.set(
+      $_typescale,
+      $token,
+      if($reference != null, $reference, $value)
+    );
+  }
+}
+
+// The emphasized type styles: the Expressive revision's heavier variant of each
+// style, for headings and anything that should carry more weight. The same
+// properties, under names that start with `emphasized-`.
+$_typescale-emphasized: ();
+$_typescale-emphasized-references: meta.module-variables(
+  latest-typescale-emphasized-meta
+);
+@each $token, $value in meta.module-variables(latest-typescale-emphasized) {
+  $supported: list.index(tokens.$md-sys-typescale-supported-tokens, $token) !=
+    null;
+  @if $supported or _ends-with($token, '-tracking') {
+    $reference: map.get(
+      $_typescale-emphasized-references,
+      '#{$token}--resolved'
+    );
+    $_typescale-emphasized: map.set(
+      $_typescale-emphasized,
+      'emphasized-#{$token}',
+      if($reference != null, $reference, $value)
+    );
+  }
+}
+
+// Corners: every single-radius corner. The `corner-value-*` names repeat them, and
+// the one-sided corners are lists; neither is emitted, as before.
+$_shape: ();
+@each $token, $value in meta.module-variables(latest-shape) {
+  $single: meta.type-of($value) == 'number';
+  @if $single and
+    _starts-with($token, 'corner-') and not
+    _starts-with($token, 'corner-value-')
+  {
+    $_shape: map.set($_shape, $token, $value);
+  }
+}
+
+// Motion: durations and easing curves. The newer set also has springs, given as
+// stiffness and damping. CSS has nothing that takes those numbers, so they are not
+// emitted.
+$_motion: ();
+@each $token, $value in meta.module-variables(latest-motion) {
+  @if _starts-with($token, 'duration-') or _starts-with($token, 'easing-') {
+    $_motion: map.set($_motion, $token, $value);
+  }
+}
+
+// Elevation: the six levels. The newer set gives each as a height in dp.
+$_elevation: ();
+@each $token, $value in meta.module-variables(latest-elevation) {
+  @if _starts-with($token, 'level') {
+    $_elevation: map.set($_elevation, $token, $value);
+  }
+}
+
+// Everything that does not change with the colour scheme.
+$_static: ();
+@each $set
+  in (
+    _named(
+      meta.module-variables(latest-typeface),
+      'md-ref-typeface-',
+      tokens.$md-ref-typeface-supported-tokens
+    ),
+    _named($_typescale, 'md-sys-typescale-'),
+    _named($_typescale-emphasized, 'md-sys-typescale-'),
+    _named($_shape, 'md-sys-shape-'),
+    _named($_motion, 'md-sys-motion-'),
+    _named(meta.module-variables(latest-state), 'md-sys-state-'),
+    _named($_elevation, 'md-sys-elevation-')
+  )
+{
+  $_static: map.merge($_static, $set);
+}
+
+$sys-static: _roles($_static);
+
+// Google's names, as references to the neutral ones. One map serves both colour
+// schemes: a reference follows the role, and the role is what changes.
+$sys-alias: map.merge(_aliases($_color-light), _aliases($_static));
+
+// The level, 0 to 5, for an elevation given either as that number (the older set's
+// component tokens) or as a height in dp (the newer set's: 1px is level 1, 3px is
+// level 2, and so on, as its elevation module declares).
+@function elevation-level($elevation) {
+  @if math.is-unitless($elevation) {
+    @return $elevation;
+  }
+
+  @for $level from 0 through 5 {
+    @if map.get($_elevation, 'level#{$level}') == $elevation {
+      @return $level;
+    }
+  }
+
+  @error 'No elevation level is #{$elevation} high.';
+}
+
+// The box-shadow for an elevation, given as a level (0 to 5) or as a height in dp.
+//
+// Google's token for a level is only its number or height. The shadow is drawn by
+// @material/web's elevation element from that number: a key shadow at 30% of the
+// shadow colour and an ambient shadow at 15% (elevation/internal/_elevation.scss,
+// `.shadow::before` and `.shadow::after`). This function does the same arithmetic at
+// build time and returns both layers as one box-shadow value, so a plain element can
+// carry it. The colour stays a reference to --spyne-color-shadow.
+//
+// `$strength` is a share of those two percentages: 1 is Material's own shadow, and
+// what every caller but one asks for. A lower number is a lighter shadow of the same
+// shape. It is how a shadow is made lighter here; the shadow colour is not, because
+// it is one colour for every shadow in both schemes, and anything lighter than black
+// shows as a pale haze on a dark surface.
+@function elevation-shadow($elevation, $strength: 1) {
+  $level: elevation-level($elevation);
+
+  @if $level <= 0 {
+    @return none;
+  }
+
+  $key-y: math.clamp(0, $level, 1) + math.clamp(0, $level - 3, 1) + 2 *
+    math.clamp(0, $level - 4, 1);
+  $key-blur: 2 * math.clamp(0, $level, 1) + math.clamp(0, $level - 2, 1) +
+    math.clamp(0, $level - 4, 1);
+
+  $ambient-y: math.clamp(0, $level, 1) + math.clamp(0, $level - 1, 1) + 2 *
+    math.clamp(0, $level - 2, 3);
+  $ambient-blur: 3 * math.clamp(0, $level, 2) + 2 * math.clamp(0, $level - 2, 3);
+  $ambient-spread: math.clamp(0, $level, 4) + 2 * math.clamp(0, $level - 4, 1);
+
+  $key-color: color-mix(
+    in srgb,
+    var(--spyne-color-shadow) #{30% * $strength},
+    transparent
+  );
+  $ambient-color: color-mix(
+    in srgb,
+    var(--spyne-color-shadow) #{15% * $strength},
+    transparent
+  );
+
+  @return (
+    0 #{$key-y}px #{$key-blur}px 0 $key-color,
+    0 #{$ambient-y}px #{$ambient-blur}px #{$ambient-spread}px $ambient-color
+  );
+}
+
+// Component tokens.
+//
+// The newer set gives a component's tokens as plain values: a colour is a hex number
+// and a font is the word Roboto. Neither would follow the theme, so where the set's
+// companion module says a token is a colour role or part of a type style, it is kept
+// as a reference to the property the theme emits, under its neutral name
+// (var(--spyne-color-accent), var(--spyne-type-label-large-size)). Everything else (sizes, opacities,
+// elevations, corners) stays the plain value, which the stylesheets do arithmetic on.
+@function _component($values, $references: ()) {
+  $tokens: ();
+  @each $token, $value in $values {
+    $reference: map.get($references, '#{$token}--resolved');
+    $emitted: false;
+    @if meta.type-of($reference) == 'string' {
+      $emitted: _starts-with('#{$reference}', 'var(--md-sys-color-') or
+        _starts-with('#{$reference}', 'var(--md-sys-typescale-');
+    }
+    @if $emitted {
+      $tokens: map.set($tokens, $token, _neutral($reference, $token));
+    } @else if $value != null {
+      $tokens: map.set($tokens, $token, $value);
+    }
+  }
+  @return $tokens;
+}
+
+// The button. `base` is what every style shares; the five styles are keyed by the
+// Shell's class name (.btn-filled, .btn-tonal, ...); the five sizes by theirs
+// (.btn-xs ... .btn-xl).
+//
+// `size-type` is the type style each size's label takes. The newer set carries this
+// only as a mixin in each size module (`label-text`), which a map cannot read, so the
+// five names are written here from those mixins. Google's experimental button
+// (labs/gb/components/button/_button-tokens.scss) uses the same five.
+$button: (
+  base: _component(
+      meta.module-variables(latest-button),
+      meta.module-variables(latest-button-meta)
+    ),
+  filled: _component(
+      meta.module-variables(latest-button-filled),
+      meta.module-variables(latest-button-filled-meta)
+    ),
+  tonal: _component(
+      meta.module-variables(latest-button-tonal),
+      meta.module-variables(latest-button-tonal-meta)
+    ),
+  outlined: _component(
+      meta.module-variables(latest-button-outlined),
+      meta.module-variables(latest-button-outlined-meta)
+    ),
+  elevated: _component(
+      meta.module-variables(latest-button-elevated),
+      meta.module-variables(latest-button-elevated-meta)
+    ),
+  text: _component(
+      meta.module-variables(latest-button-text),
+      meta.module-variables(latest-button-text-meta)
+    ),
+  sizes: (
+    xs: _component(meta.module-variables(latest-button-xsmall)),
+    sm: _component(meta.module-variables(latest-button-small)),
+    md: _component(meta.module-variables(latest-button-medium)),
+    lg: _component(meta.module-variables(latest-button-large)),
+    xl: _component(meta.module-variables(latest-button-xlarge)),
+  ),
+  size-type: (
+    xs: 'label-large',
+    sm: 'label-large',
+    md: 'title-medium',
+    lg: 'headline-small',
+    xl: 'headline-large',
+  ),
+);
+
+// The focus indicator: its thickness and its offsets, outside and inside an element.
+$focus-ring: _component(meta.module-variables(latest-focus-indicator));
+
+// The navigation drawer.
+$navigation-drawer: _component(
+  meta.module-variables(latest-drawer),
+  meta.module-variables(latest-drawer-meta)
+);
+
+// The collapsed navigation rail: its width, the space above its first item and
+// between its items, and its surface. The drawer borrows one value from here, the
+// space between a rail's items (ui/menu-drawer.scss).
+$navigation-rail-collapsed: _component(
+  meta.module-variables(latest-nav-rail-collapsed),
+  meta.module-variables(latest-nav-rail-collapsed-meta)
+);
+
+// A destination of the rail: its height, its icon's size, and the active
+// indicator's size and shape. `vertical` is the icon over its label, which is how
+// a collapsed rail sets a destination.
+//
+// Google's rail tokens give a destination no colors of its own. The bar's are the
+// same roles for the same job (`item-active-*`, `item-inactive-*` in
+// $navigation-bar), and the rail reads those.
+$navigation-rail-item: map.merge(
+  _component(
+    meta.module-variables(latest-nav-rail-item),
+    meta.module-variables(latest-nav-rail-item-meta)
+  ),
+  (
+    vertical: _component(meta.module-variables(latest-nav-rail-item-vertical)),
+  )
+);
+
+// The navigation bar: its height and surface, and a destination's colors, selected
+// and not. `item-vertical` is the icon over its label, the layout for a compact
+// window: the active indicator's size and the spaces around it.
+//
+// `label-type` is the type style of a destination's label, in the bar and in the
+// rail. The newer set carries it only as a mixin in each item module
+// (`label-text-font`), which a map cannot read, so the name is written here from
+// those mixins.
+$navigation-bar: map.merge(
+  _component(
+    meta.module-variables(latest-nav-bar),
+    meta.module-variables(latest-nav-bar-meta)
+  ),
+  (
+    item-vertical: _component(
+        meta.module-variables(latest-nav-bar-item-vertical)
+      ),
+    label-type: 'label-medium',
+  )
+);
+
+// Secondary tabs: the row's height and surface, the divider under it, the underline
+// of the selected tab, and a tab's label colors, selected and not, with the state
+// layer's color and opacity for hover, focus and a press. They are Material's tabs
+// for inside a content area; primary tabs, which sit under the app bar, are not
+// read.
+//
+// `label-type` is the type style of a tab's label. The set gives it part by part
+// (`label-text-size`, `label-text-weight` and so on, each from title-small); the
+// stylesheets take a type style by its name, so the name is written here.
+$secondary-tab: map.merge(
+  _component(
+    meta.module-variables(latest-secondary-tab),
+    meta.module-variables(latest-secondary-tab-meta)
+  ),
+  (
+    label-type: 'title-small',
+  )
+);
+
+// The extended FAB: a floating action button with words. Two of Google's groups in
+// one map, which share no key: the small size (its height, its corner, its icon's
+// size and the spaces round the icon and the words) and the primary container
+// color set, Material's baseline for a FAB (the container, the icon and the words,
+// the elevation at rest and under the pointer, and the state layer's color and
+// opacity for hover, focus and a press).
+//
+// The medium and large sizes, the other color sets and the FAB with no words are
+// not read: the template draws the one.
+//
+// `label-type` is the type style of the words. The set carries it only as a mixin
+// in the size's module (`label-text`), which a map cannot read, so the name is
+// written here from that mixin.
+$extended-fab: map.merge(
+  map.merge(
+    _component(
+      meta.module-variables(latest-extended-fab-small),
+      meta.module-variables(latest-extended-fab-small-meta)
+    ),
+    _component(
+      meta.module-variables(latest-extended-fab-color),
+      meta.module-variables(latest-extended-fab-color-meta)
+    )
+  ),
+  (
+    label-type: 'title-medium',
+  )
+);
+
+// The plain tooltip: the few words that name a control which shows none. Its
+// container's color and corner, and its words' color and type, part by part (each
+// from body-small). The set gives it no height and no space round its words: those
+// are in Material's specs, and the stylesheet that draws a tooltip says them.
+//
+// The rich tooltip is not read: the template draws none.
+$plain-tooltip: _component(
+  meta.module-variables(latest-plain-tooltip),
+  meta.module-variables(latest-plain-tooltip-meta)
+);
+
+// The selection controls: the checkbox, the radio button and the switch. Each set
+// gives its control's sizes, its colors in every state (unselected and selected;
+// at rest, hovered, focused, pressed, disabled; and for the checkbox, in error) and
+// the size of the state layer round it. None gives a label's type or the space
+// between a control and its label: the stylesheet that draws a row says those.
+//
+// Not drawn from these sets: the checkbox's third state, and the switch's icons.
+$checkbox: _component(
+  meta.module-variables(latest-checkbox),
+  meta.module-variables(latest-checkbox-meta)
+);
+
+$radio-button: _component(
+  meta.module-variables(latest-radio-button),
+  meta.module-variables(latest-radio-button-meta)
+);
+
+$switch: _component(
+  meta.module-variables(latest-switch),
+  meta.module-variables(latest-switch-meta)
+);
+
+// The filled text field: the second of Material's two. Its container's color and
+// its top corners, the line under it at rest and in focus, and the colors of its
+// label, its text, its icons and its supporting text in each state.
+$filled-text-field: _component(
+  meta.module-variables(latest-filled-text-field),
+  meta.module-variables(latest-filled-text-field-meta)
+);
+
+// The outlined select. Its field is a text field's, and the set says so in its
+// names: every token of the field begins `text-field-`. The rest of the set is the
+// menu Google's own select opens, which is not read: the list a select opens here
+// is the device's own.
+$outlined-select: _component(
+  meta.module-variables(latest-outlined-select),
+  meta.module-variables(latest-outlined-select-meta)
+);
+
+// The slider: its track's height and its two colors, its handle's size at rest and
+// under a press, the space between the handle and the track, the dot that marks
+// the track's far end, and the disabled values. The label that shows the value
+// while dragging and the tick marks are in the set and are not drawn.
+$slider: _component(
+  meta.module-variables(latest-slider),
+  meta.module-variables(latest-slider-meta)
+);
+
+// The icon button's three other styles, beside the standard one above: each
+// set's container and icon colors, at rest, under the pointer, in focus, pressed
+// and disabled. The size is the same small one.
+$icon-button-styles: (
+  filled: _component(
+      meta.module-variables(latest-icon-button-filled),
+      meta.module-variables(latest-icon-button-filled-meta)
+    ),
+  tonal: _component(
+      meta.module-variables(latest-icon-button-tonal),
+      meta.module-variables(latest-icon-button-tonal-meta)
+    ),
+  outlined: _component(
+      meta.module-variables(latest-icon-button-outlined),
+      meta.module-variables(latest-icon-button-outlined-meta)
+    ),
+);
+
+// The chips: the assist chip, which is an action, and the filter chip, which is a
+// choice on or off. Each set's height, corner, outline, the colors of its label
+// and its icon in each state, and for the filter chip the same when it is
+// selected. The input and the suggestion chip are not read: none is drawn.
+$assist-chip: _component(
+  meta.module-variables(latest-assist-chip),
+  meta.module-variables(latest-assist-chip-meta)
+);
+
+$filter-chip: _component(
+  meta.module-variables(latest-filter-chip),
+  meta.module-variables(latest-filter-chip-meta)
+);
+
+// Progress indicators. `base` is what the two share: the colors and shape of the
+// part that is done and of the track, and the dot at a linear one's end. `linear`
+// and `circular` are each one's sizes. The wavy forms and the thick ones are in
+// the sets and are not drawn.
+$progress-indicator: (
+  base: _component(
+      meta.module-variables(latest-progress-indicator),
+      meta.module-variables(latest-progress-indicator-meta)
+    ),
+  linear: _component(
+      meta.module-variables(latest-progress-indicator-linear),
+      meta.module-variables(latest-progress-indicator-linear-meta)
+    ),
+  circular: _component(
+      meta.module-variables(latest-progress-indicator-circular),
+      meta.module-variables(latest-progress-indicator-circular-meta)
+    ),
+);
+
+// The table. Material 3's guidelines have no table of their own; Google's token
+// set does, as the data table: the heights of a header and of a row, their type
+// and colors, and the lines between rows. Its footer, its sorting and its
+// selected rows are in the set and are not drawn.
+$data-table: _component(
+  meta.module-variables(latest-data-table),
+  meta.module-variables(latest-data-table-meta)
+);
+
+// The basic dialog: its container, its headline and its supporting text. Its
+// actions are text buttons, which the buttons' own styles draw. The icon a dialog
+// can have over its headline, its divider and the full-screen dialog are in the
+// set and are not drawn.
+$dialog: _component(
+  meta.module-variables(latest-dialog),
+  meta.module-variables(latest-dialog-meta)
+);
+
+// The menu: its container and the items of its list. A menu that opens a second
+// menu, and an item's trailing icon, are in the set and are not drawn.
+$menu: _component(
+  meta.module-variables(latest-menu),
+  meta.module-variables(latest-menu-meta)
+);
+
+// The badge: a dot, or a count, on a destination or an icon. The set gives the
+// two sizes (a 6px dot, and 16px tall where it holds a number), the container's
+// color and corner, and the color and type of the number, part by part (each from
+// label-small). It gives no place: where a badge stands on what holds it is in
+// the stylesheet that draws one.
+$badge: _component(
+  meta.module-variables(latest-badge),
+  meta.module-variables(latest-badge-meta)
+);
+
+// Search. The view is what opens to be typed in: its container's color, its
+// elevation, its two corners (none where it fills the window, extra-large where
+// it is docked), the two heights of its header, the divider under the header, and
+// the colors and type of what is typed and of the words shown before anything is
+// (each from body-large). The bar is the field as it stands in a page before it
+// is pressed: its height, its corner, its colors and its spaces.
+//
+// The avatar a bar can hold and the bar's movement into the view are in the sets
+// and are not drawn.
+$search-view: _component(
+  meta.module-variables(latest-search-view),
+  meta.module-variables(latest-search-view-meta)
+);
+
+$search-bar: _component(
+  meta.module-variables(latest-search-bar),
+  meta.module-variables(latest-search-bar-meta)
+);
+
+// The sheets: a surface that comes in from an edge of the window. The bottom
+// sheet's set gives its container's color, its top corners and its elevation; the
+// side sheet's gives the modal container's color, its corners on the side it
+// comes from, its elevation, its width, the color and type of its headline (each
+// from title-large) and the color of its divider. A corner is given as four
+// lengths, for a page that runs from the left: the stylesheet takes the one
+// length and puts it on the sides that follow the page's direction.
+//
+// The drag handle, the standard sheets that stand beside a page's content, and
+// the detached side sheet are in the sets and are not drawn.
+$sheet-bottom: _component(
+  meta.module-variables(latest-sheet-bottom),
+  meta.module-variables(latest-sheet-bottom-meta)
+);
+
+$sheet-side: _component(
+  meta.module-variables(latest-sheet-side),
+  meta.module-variables(latest-sheet-side-meta)
+);
+
+// The carousel's item: its container's color and corner, its focus indicator,
+// and the state layer and outline of an item that takes a press. The set has
+// nothing for the carousel itself: its spaces are in Material's specs, and the
+// stylesheet that draws one says them.
+$carousel-item: _component(
+  meta.module-variables(latest-carousel-item),
+  meta.module-variables(latest-carousel-item-meta)
+);
+
+// The docked date picker: the calendar that opens under a date field. Its
+// container's size, color, corner and elevation; its header's height; a day's
+// cell and the round layer inside it, with the colors of a day at rest, of
+// today and of the day chosen, and each one's state layers; the type of a day's
+// number and of the days of the week (each from body-large); and the button a
+// month or a year is chosen with (its height, its corner, its colors and its
+// type, from label-large).
+//
+// The list a month or a year is chosen from is in the set and is not drawn: the
+// browser's own select opens the device's.
+$date-picker: _component(
+  meta.module-variables(latest-date-picker-docked),
+  meta.module-variables(latest-date-picker-docked-meta)
+);
+
+// The connected button group, at the small size: the space between its buttons,
+// its height, and a button's inner corner at rest, pressed and chosen. A button's
+// colors are not here: they are the filled button's own, for a button that is on
+// and one that is off (`$button`, `filled`).
+//
+// The four other sizes and the standard button group are in the package and are
+// not read: the template draws the one.
+$button-group-connected: _component(
+  meta.module-variables(latest-button-group-connected),
+  meta.module-variables(latest-button-group-connected-meta)
+);
+
+// The scrim behind a modal surface: the `scrim` colour role and its opacity.
+$scrim: _component(
+  meta.module-variables(latest-scrim),
+  meta.module-variables(latest-scrim-meta)
+);
+
+// The elevated card: Material's container for content that sits just above the page.
+$elevated-card: _component(
+  meta.module-variables(latest-elevated-card),
+  meta.module-variables(latest-elevated-card-meta)
+);
+
+// The outlined card: a card marked off by a line, with no shadow.
+$outlined-card: _component(
+  meta.module-variables(latest-outlined-card),
+  meta.module-variables(latest-outlined-card-meta)
+);
+
+// The icon button: the standard (unfilled) style at the small, 40px size.
+$icon-button: map.merge(
+  _component(
+    meta.module-variables(latest-icon-button-small),
+    meta.module-variables(latest-icon-button-small-meta)
+  ),
+  _component(
+    meta.module-variables(latest-icon-button-standard),
+    meta.module-variables(latest-icon-button-standard-meta)
+  )
+);
+
+// The outlined text field.
+$outlined-text-field: _component(
+  meta.module-variables(latest-outlined-text-field),
+  meta.module-variables(latest-outlined-text-field-meta)
+);
+
+// The top app bar, at its small size.
+$app-bar: map.merge(
+  _component(
+    meta.module-variables(latest-app-bar),
+    meta.module-variables(latest-app-bar-meta)
+  ),
+  _component(
+    meta.module-variables(latest-app-bar-small),
+    meta.module-variables(latest-app-bar-small-meta)
+  )
+);
+
+// The snackbar.
+$snackbar: _component(
+  meta.module-variables(latest-snackbar),
+  meta.module-variables(latest-snackbar-meta)
+);
+
+// The list: an item's spaces and heights, and the type and color of its label, its
+// supporting text and the supporting text at its end.
+$list: _component(
+  meta.module-variables(latest-list),
+  meta.module-variables(latest-list-meta)
+);
+
+// The divider: the thin rule between two things in a list.
+$divider: _component(
+  meta.module-variables(latest-divider),
+  meta.module-variables(latest-divider-meta)
+);
+
+// The icon: its size. Google's token also names its icon font; this template
+// loads no icon font and draws its icons as SVG (traits/utils/icon-shapes.js),
+// so only `size` is read. The token is not in tokens/versions/latest; it is read
+// from the package's own token file.
+$icon: tokens.md-comp-icon-values(
+  $exclude-custom-properties: true,
+);

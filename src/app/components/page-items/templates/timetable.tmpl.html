@@ -1,0 +1,29 @@
+<div class="spyne-page-item--timetable">
+  <header class="spyne-timetable-header">
+    <h2 class="spyne-timetable-title">{{title}}</h2>
+    <p class="spyne-timetable-subtitle">{{subtitle}}</p>
+  </header>
+  <ul class="spyne-timetable-rows" role="list">
+    {{#rows}}
+    <li class="spyne-timetable-row">
+      <p class="spyne-timetable-when">{{when}}</p>
+      <div class="spyne-timetable-what">
+        <h3 class="spyne-timetable-name">{{name}}</h3>
+        <p class="spyne-timetable-detail">{{detail}}</p>
+        <p class="spyne-timetable-note">{{note}}</p>
+      </div>
+    </li>
+    {{/rows}}
+  </ul>
+  <p class="spyne-timetable-footnote">{{footnote}}</p>
+  <a
+    class="spyne-timetable-cta spyne-btn {{attrButtonClass}}"
+    data-channel="ROUTE"
+    data-event-prevent-default="true"
+    data-page-id="{{attrPageId}}"
+    data-topic-id="{{attrTopicId}}"
+    data-end-route="true"
+    href="{{attrCtaHref}}"
+    >{{ctaText}}</a
+  >
+</div>

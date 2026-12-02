@@ -1,0 +1,58 @@
+// The checkbox, the radio button and the switch, as Carbon draws them.
+//
+// The theme's values do most of it. A checkbox and a radio button are drawn in
+// the text's color, not the accent's, with a thin line and no halo under the
+// pointer. A switch is a short track with a white handle of one size, quiet when
+// it is off and green when it is on.
+//
+// Left for here: the radio button's line and its dot, which the core draws at
+// one weight and one size, the closer rows, and the size of the words beside a
+// control.
+
+@use 'sass:map';
+@use 'sass:math';
+@use '../../../src/scss/00-spynejs-design-system/tokens/theme';
+
+// The room the core gives a radio button, which its ring and its dot are placed
+// in: the dot is centered in it.
+$room: map.get(theme.$radio-button, 'state-layer-size');
+$dot: 8px;
+
+@mixin styles {
+  main#app {
+    input[type='radio'] {
+      &::before {
+        border-width: 1px;
+      }
+
+      &::after {
+        inset: math.div($room - $dot, 2);
+        transition: transform 150ms linear;
+      }
+    }
+
+    // A checkbox and a radio button take the room of the control and no more
+    // above and below it, so rows of them stand closer.
+    input[type='checkbox']:not([role='switch']),
+    input[type='radio'] {
+      margin-block: 0;
+    }
+
+    // A row is as tall as its control, and a choice that is a field of a form by
+    // itself stands closer to the next.
+    .spyne-selection {
+      min-block-size: $room;
+    }
+
+    .spyne-contact-us__choice.spyne-selection {
+      margin-block-end: 16px;
+    }
+
+    // The words beside a control.
+    .spyne-selection label {
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      letter-spacing: 0.01rem;
+    }
+  }
+}

@@ -1,0 +1,108 @@
+// The bridge: the Shell's own variable names, defined from Material roles.
+//
+// Component styles keep reading --brand, --paper, --text-muted and the rest; this
+// map is where each of those names gets its value. Every value is a reference to a
+// --md-sys-* property (emitted from themes/material.theme.json), so one definition serves
+// both colour schemes: the role changes underneath, the reference does not.
+//
+// Which role a Shell name takes is a judgement, made once here. Material's values
+// are the tokens; no Shell value is carried over except the few in $kept-light /
+// $kept-dark, which have no Material role to take.
+
+@use 'sass:map';
+@use '../tokens/theme';
+
+// The elevated card's resting and hover elevations, from Google's card tokens.
+$card-elevation: map.get(theme.$elevated-card, 'container-elevation');
+$card-hover-elevation: map.get(
+  theme.$elevated-card,
+  'hover-container-elevation'
+);
+
+$bridge: (
+  // Surfaces. The Shell's `surface` is its own name and is not Material's `surface`.
+  bg-base: var(--spyne-color-surface),
+  paper: var(--spyne-color-surface),
+  bg: var(--spyne-color-surface-2),
+  surface: var(--spyne-color-surface-3),
+  border: var(--spyne-color-border-strong),
+  // Brand
+  brand: var(--spyne-color-accent-text),
+  brand-contrast: var(--spyne-color-on-accent),
+  // Text
+  text-primary: var(--spyne-color-text),
+  text-secondary: var(--spyne-color-text-muted),
+  text-muted: var(--spyne-color-text-muted),
+  text-inverse: var(--spyne-color-text-inverse),
+  text-link: var(--spyne-color-accent-text),
+  text-visited: var(--spyne-color-accent-text),
+  // Status. Material has one status role, error.
+  error: var(--spyne-color-danger),
+  danger: var(--spyne-color-danger),
+  on-danger: var(--spyne-color-on-danger),
+  // Palette shades that the Shell's elements read directly (selection, visited
+  // links, table rows). Each takes the role its one use calls for.
+  primary-100: var(--spyne-color-accent-container),
+  primary-900: var(--spyne-color-on-accent-container),
+  primary-300: var(--spyne-color-accent-text),
+  neutral-50: var(--spyne-color-surface-2),
+  neutral-100: var(--spyne-color-surface-3),
+  // Shape, by name.
+  radius-xs: var(--spyne-radius-extra-small),
+  radius-sm: var(--spyne-radius-small),
+  radius-md: var(--spyne-radius-medium),
+  radius-lg: var(--spyne-radius-large),
+  radius-xl: var(--spyne-radius-extra-large),
+  radius-2xl: var(--spyne-radius-extra-large),
+  radius-full: var(--spyne-radius-full),
+  // Elevation, by role. The Shell reads one of its four shadows, --shadow-lg, and
+  // only on its containers: the page items and the landing hero. In Material's terms
+  // those are elevated cards, so that shadow is the elevated card's resting
+  // elevation (level 1), read from Google's card tokens. Material keeps a resting
+  // surface low; it is the Shell's name that says "large".
+  // The other three are read by nothing in the Shell. They are set around the card
+  // so the four still run from lighter to heavier: nothing below the card's level,
+  // and the card's hover level for the largest.
+  shadow-sm: theme.elevation-shadow($card-elevation),
+  shadow-md: theme.elevation-shadow($card-elevation),
+  shadow-lg: theme.elevation-shadow($card-elevation),
+  shadow-xl: theme.elevation-shadow($card-hover-elevation),
+  // Motion. Easing by role; a duration named for its length takes the Material
+  // duration of that length. The easing names are the ones the Shell emits
+  // (tokens/_motion.scss writes --ease-ease-in, not --ease-in).
+  ease-ease-in: var(--spyne-motion-easing-standard-accelerate),
+  ease-ease-out: var(--spyne-motion-easing-standard-decelerate),
+  ease-ease-in-out: var(--spyne-motion-easing-standard),
+  duration-100: var(--spyne-motion-duration-short2),
+  duration-200: var(--spyne-motion-duration-short4),
+  duration-300: var(--spyne-motion-duration-medium2),
+  duration-500: var(--spyne-motion-duration-long2),
+  duration-700: var(--spyne-motion-duration-extra-long1),
+  duration-1000: var(--spyne-motion-duration-extra-long4)
+);
+
+// Kept from the Shell: baseline Material 3 has no success, info or warning role.
+// These are the Shell's values at material-M0, unchanged, and are what a theme has
+// where it gives no status role of its own (theme/_light.scss puts a theme's over
+// them). Each is
+// a role of the neutral list (--spyne-color-success and the rest), and the Shell's own
+// name for it is a reference to that role.
+$kept-light: (
+  spyne-color-success: #0d9488,
+  spyne-color-on-success: #ffffff,
+  spyne-color-info: #0284c7,
+  spyne-color-warning: #ca8a04,
+  success: var(--spyne-color-success),
+  on-success: var(--spyne-color-on-success),
+  info: var(--spyne-color-info),
+  warn: var(--spyne-color-warning),
+);
+
+// The dark values. The Shell's own names are not repeated: each refers to a role,
+// and the roles are what change here.
+$kept-dark: (
+  spyne-color-success: #0d9488,
+  spyne-color-on-success: #ffffff,
+  spyne-color-info: #38bdf8,
+  spyne-color-warning: #facc15,
+);

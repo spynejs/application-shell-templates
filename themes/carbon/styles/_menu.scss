@@ -1,0 +1,10 @@
+// The menu, as Carbon draws one.
+//
+// The theme's values make an item 40px high on a quiet surface. Left for here:
+// the menu has no room over its first item or under its last.
+
+@mixin styles {
+  main#app .spyne-menu {
+    padding-block: 0;
+  }
+}

@@ -1,0 +1,98 @@
+// The button group, as Carbon draws its content switcher.
+//
+// One outlined shape with slightly rounded ends, cut into parts that touch. A
+// part that is not chosen is clear, with quieter words and a short line between
+// it and the one before; the part chosen is filled in the text's color, with
+// the surface's color for its words.
+//
+// The core draws a button group from the filled button's colors, each part a
+// shape of its own with round ends, so all of this is here and none of it is
+// the theme's values.
+
+$height: 40px;
+$corner: 4px;
+$line: 1px solid var(--spyne-color-text);
+
+@mixin styles {
+  main#app {
+    .spyne-button-group {
+      gap: 0;
+    }
+
+    .spyne-button-group__button {
+      // The core's own corners, at rest, pressed and chosen: none.
+      --_start: 0px;
+      --_end: 0px;
+
+      justify-content: flex-start;
+      min-block-size: $height;
+      padding: 0 16px;
+      border-block: $line;
+      border-radius: 0;
+      background-color: transparent;
+      color: var(--spyne-color-text-muted);
+      transition:
+        background-color 150ms linear,
+        color 150ms linear;
+
+      // A short line between two parts.
+      &:not(:first-child) {
+        box-shadow: inset 1px 0 0 var(--spyne-color-border);
+      }
+
+      &:first-child {
+        border-inline-start: $line;
+        border-start-start-radius: $corner;
+        border-end-start-radius: $corner;
+      }
+
+      &:last-child {
+        border-inline-end: $line;
+        border-start-end-radius: $corner;
+        border-end-end-radius: $corner;
+      }
+
+      &:active,
+      &:first-child:active,
+      &:last-child:active {
+        --_start: 0px;
+        --_end: 0px;
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          --_layer: transparent;
+
+          background-color: var(--spyne-color-surface-4);
+          color: var(--spyne-color-text);
+        }
+      }
+
+      &:has(input:focus-visible) {
+        --_layer: transparent;
+
+        outline: 2px solid var(--spyne-color-focus-ring);
+        outline-offset: 1px;
+      }
+
+      &:has(input:checked),
+      &:has(input:checked):hover {
+        --_start: 0px;
+        --_end: 0px;
+        --_layer: transparent;
+
+        background-color: var(--spyne-color-text);
+        box-shadow: none;
+        color: var(--spyne-color-surface);
+      }
+
+      &:has(input:disabled),
+      &:has(input:disabled):hover {
+        border-color: var(--spyne-color-border);
+        background-color: transparent;
+        color: color-mix(in srgb, var(--spyne-color-text) 25%, transparent);
+        cursor: default;
+      }
+    }
+  }
+}

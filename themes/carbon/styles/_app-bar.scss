@@ -1,0 +1,89 @@
+// The app bar and its navigation, as Carbon draws its header.
+//
+// Carbon's header is dark in every one of its themes, light and dark alike, so
+// its colors are not roles of the scheme: they are written here, and in the
+// theme's values for the bar's own surface and title (themes/carbon.theme.json).
+// The values also make the bar 48px high and flat.
+//
+// Left for here: the line under the bar, the size of its title, and its links
+// and icon buttons, which stand the bar's full height, are square, and say where
+// you are with a line under the link and not a shape round it.
+
+$text: #f4f4f4;
+$text-muted: #c6c6c6;
+$hover: rgb(141 141 141 / 16%);
+$line: #393939;
+$height: 48px;
+
+@mixin styles {
+  main#app header#site-header {
+    border-block-end: 1px solid $line;
+    // The Shell's own names for a quiet text color, which the menu button's
+    // three lines are drawn in.
+    --text-muted: #{$text};
+
+    .spyne-branding h1,
+    .spyne-site-title h1 {
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.125rem;
+      letter-spacing: 0.01rem;
+    }
+
+    .spyne-site-nav {
+      gap: 0;
+    }
+
+    .spyne-site-nav a.spyne-nav {
+      min-height: $height;
+      padding: 0 16px;
+      border-radius: 0;
+      color: $text-muted;
+
+      @media (hover: hover) {
+        &:hover {
+          --_layer: #{$hover};
+
+          color: $text;
+        }
+      }
+
+      &:focus-visible {
+        --_layer: transparent;
+
+        outline: 2px solid $text;
+        outline-offset: -2px;
+      }
+
+      // Where you are: a line under the link.
+      &.selected {
+        background-color: transparent;
+        box-shadow: inset 0 -3px 0 var(--spyne-color-accent-text);
+        color: $text;
+      }
+    }
+
+    // The bar's icon buttons: the light and dark switch, and search.
+    .spyne-theme-toggle,
+    #search-button {
+      inline-size: $height;
+      block-size: $height;
+      border-radius: 0;
+      color: $text;
+
+      @media (hover: hover) {
+        &:hover {
+          --_layer: #{$hover};
+
+          background-color: $hover;
+          color: $text;
+        }
+      }
+
+      &:focus-visible {
+        outline: 2px solid $text;
+        outline-offset: -2px;
+      }
+    }
+  }
+}

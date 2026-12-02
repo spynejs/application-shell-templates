@@ -1,0 +1,24 @@
+{{#}}
+<a
+  class="spyne-nav-destination"
+  data-channel="ROUTE"
+  data-event-prevent-default="true"
+  data-page-id="{{pageId}}"
+  data-end-route="true"
+  href="{{href}}"
+>
+  <!-- The pill behind the icon. Two drawings of the icon: outlined, and filled for the destination you are on; the styles show one. -->
+  <span class="spyne-nav-destination__indicator">
+    <svg class="spyne-icon spyne-nav-destination__icon" viewBox="0 -960 960 960" aria-hidden="true">
+      <path d="{{attrIconPath}}" />
+    </svg>
+    <svg class="spyne-icon spyne-nav-destination__icon spyne-nav-destination__icon--selected" viewBox="0 -960 960 960" aria-hidden="true">
+      <path d="{{attrIconPathFilled}}" />
+    </svg>
+    <!-- Where the destination's page asks for a badge (navBadge): a dot or a count, over the icon. -->
+    {{#badge}}<span class="{{attrClass}}" aria-hidden="true">{{value}}</span>{{/badge}}
+  </span>
+  <span class="spyne-nav-destination__label">{{label}}</span>
+  {{#badge}}<span class="spyne-badge__words">{{words}}</span>{{/badge}}
+</a>
+{{/}}

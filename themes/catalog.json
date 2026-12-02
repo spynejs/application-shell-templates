@@ -1,0 +1,353 @@
+{
+  "about": "The components of the core, for every theme. `tokens` are a component's groups of values in a theme's file (`components`), `styles` are the files of a theme's own styles that draw it (themes/<name>/styles/_<file>.scss), and `pack` is the pack it belongs to, where it is not the base's. scripts/build-theme.mjs reads this to say, for the theme it builds, whether each component is the theme's own, the default's, or not there (src/static/data/theme-status.json).",
+  "components": [
+    {
+      "id": "button",
+      "label": "Button",
+      "group": "Actions",
+      "tokens": [
+        "button"
+      ],
+      "styles": [
+        "button"
+      ]
+    },
+    {
+      "id": "button-group",
+      "label": "Button group",
+      "group": "Actions",
+      "tokens": [
+        "button-group-connected"
+      ],
+      "styles": [
+        "button-group"
+      ]
+    },
+    {
+      "id": "icon-button",
+      "label": "Icon button",
+      "group": "Actions",
+      "tokens": [
+        "icon-button",
+        "icon-button-styles"
+      ],
+      "styles": []
+    },
+    {
+      "id": "fab",
+      "label": "Floating action button",
+      "group": "Actions",
+      "tokens": [
+        "extended-fab"
+      ],
+      "styles": [],
+      "pack": "material"
+    },
+    {
+      "id": "badge",
+      "label": "Badge",
+      "group": "Communication",
+      "tokens": [
+        "badge"
+      ],
+      "styles": []
+    },
+    {
+      "id": "progress",
+      "label": "Progress",
+      "group": "Communication",
+      "tokens": [
+        "progress-indicator"
+      ],
+      "styles": []
+    },
+    {
+      "id": "snackbar",
+      "label": "Snackbar",
+      "group": "Communication",
+      "tokens": [
+        "snackbar"
+      ],
+      "styles": []
+    },
+    {
+      "id": "tooltip",
+      "label": "Tooltip",
+      "group": "Communication",
+      "tokens": [
+        "plain-tooltip"
+      ],
+      "styles": []
+    },
+    {
+      "id": "card",
+      "label": "Card",
+      "group": "Containment",
+      "tokens": [
+        "elevated-card",
+        "outlined-card"
+      ],
+      "styles": [
+        "card"
+      ]
+    },
+    {
+      "id": "carousel",
+      "label": "Carousel",
+      "group": "Containment",
+      "tokens": [
+        "carousel-item"
+      ],
+      "styles": []
+    },
+    {
+      "id": "dialog",
+      "label": "Dialog",
+      "group": "Containment",
+      "tokens": [
+        "dialog",
+        "scrim"
+      ],
+      "styles": [
+        "dialog"
+      ]
+    },
+    {
+      "id": "sheet",
+      "label": "Sheet",
+      "group": "Containment",
+      "tokens": [
+        "sheet-bottom",
+        "sheet-side"
+      ],
+      "styles": []
+    },
+    {
+      "id": "list",
+      "label": "List and divider",
+      "group": "Containment",
+      "tokens": [
+        "list",
+        "divider"
+      ],
+      "styles": []
+    },
+    {
+      "id": "accordion",
+      "label": "Accordion",
+      "group": "Containment",
+      "tokens": [
+        "list"
+      ],
+      "styles": [
+        "accordion"
+      ]
+    },
+    {
+      "id": "table",
+      "label": "Table",
+      "group": "Containment",
+      "tokens": [
+        "data-table"
+      ],
+      "styles": [
+        "table"
+      ]
+    },
+    {
+      "id": "app-bar",
+      "label": "App bar",
+      "group": "Navigation",
+      "tokens": [
+        "app-bar"
+      ],
+      "styles": [
+        "app-bar"
+      ]
+    },
+    {
+      "id": "navigation-drawer",
+      "label": "Navigation drawer",
+      "group": "Navigation",
+      "tokens": [
+        "navigation-drawer",
+        "navigation-rail-collapsed"
+      ],
+      "styles": [
+        "navigation"
+      ]
+    },
+    {
+      "id": "navigation-bar",
+      "label": "Navigation bar",
+      "group": "Navigation",
+      "tokens": [
+        "navigation-bar"
+      ],
+      "styles": [],
+      "pack": "material"
+    },
+    {
+      "id": "navigation-rail",
+      "label": "Navigation rail",
+      "group": "Navigation",
+      "tokens": [
+        "navigation-rail-item"
+      ],
+      "styles": [],
+      "pack": "material"
+    },
+    {
+      "id": "tabs",
+      "label": "Tabs",
+      "group": "Navigation",
+      "tokens": [
+        "secondary-tab"
+      ],
+      "styles": [
+        "tabs"
+      ]
+    },
+    {
+      "id": "search",
+      "label": "Search",
+      "group": "Navigation",
+      "tokens": [
+        "search-view",
+        "search-bar"
+      ],
+      "styles": [
+        "search"
+      ]
+    },
+    {
+      "id": "checkbox",
+      "label": "Checkbox",
+      "group": "Selection",
+      "tokens": [
+        "checkbox"
+      ],
+      "styles": [
+        "selection"
+      ]
+    },
+    {
+      "id": "radio",
+      "label": "Radio button",
+      "group": "Selection",
+      "tokens": [
+        "radio-button"
+      ],
+      "styles": [
+        "selection"
+      ]
+    },
+    {
+      "id": "switch",
+      "label": "Switch",
+      "group": "Selection",
+      "tokens": [
+        "switch"
+      ],
+      "styles": [
+        "selection"
+      ]
+    },
+    {
+      "id": "chips",
+      "label": "Chips",
+      "group": "Selection",
+      "tokens": [
+        "assist-chip",
+        "filter-chip"
+      ],
+      "styles": [
+        "chips"
+      ]
+    },
+    {
+      "id": "slider",
+      "label": "Slider",
+      "group": "Selection",
+      "tokens": [
+        "slider"
+      ],
+      "styles": []
+    },
+    {
+      "id": "menu",
+      "label": "Menu",
+      "group": "Selection",
+      "tokens": [
+        "menu"
+      ],
+      "styles": [
+        "menu"
+      ]
+    },
+    {
+      "id": "date-picker",
+      "label": "Date picker",
+      "group": "Selection",
+      "tokens": [
+        "date-picker"
+      ],
+      "styles": [
+        "date-picker"
+      ]
+    },
+    {
+      "id": "text-field",
+      "label": "Text field",
+      "group": "Text inputs",
+      "tokens": [
+        "outlined-text-field",
+        "filled-text-field"
+      ],
+      "styles": [
+        "text-field"
+      ]
+    },
+    {
+      "id": "select",
+      "label": "Select",
+      "group": "Text inputs",
+      "tokens": [
+        "outlined-select"
+      ],
+      "styles": []
+    },
+    {
+      "id": "icon",
+      "label": "Icon",
+      "group": "Others",
+      "tokens": [
+        "icon"
+      ],
+      "styles": []
+    },
+    {
+      "id": "focus",
+      "label": "Focus indicator",
+      "group": "Others",
+      "tokens": [
+        "focus-ring"
+      ],
+      "styles": []
+    },
+    {
+      "id": "footer-links",
+      "label": "Footer links",
+      "group": "Others",
+      "tokens": [],
+      "styles": []
+    },
+    {
+      "id": "skip-link",
+      "label": "Skip link",
+      "group": "Others",
+      "tokens": [],
+      "styles": []
+    }
+  ]
+}

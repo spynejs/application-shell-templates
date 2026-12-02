@@ -1,0 +1,32 @@
+<div
+  class="spyne-search__scrim"
+  aria-hidden="true"
+  data-search="close"
+></div>
+<div class="spyne-search__container">
+  <div class="spyne-search__header">
+    <button
+      type="button"
+      class="spyne-icon-button"
+      aria-label="{{attrCloseLabel}}"
+      data-search="close"
+    >
+      <svg class="spyne-icon" viewBox="0 -960 960 960" aria-hidden="true">
+        <path d="{{attrCloseIconPath}}" />
+      </svg>
+    </button>
+    <input
+      class="spyne-search__input"
+      type="search"
+      name="q"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      enterkeyhint="search"
+      aria-label="{{attrLabel}}"
+      placeholder="{{attrPlaceholder}}"
+      data-search="query"
+    />
+  </div>
+  <div class="spyne-search__results"></div>
+</div>

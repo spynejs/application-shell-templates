@@ -1,0 +1,53 @@
+// The dialog, as Carbon draws its modal.
+//
+// The theme's values make it flat and square on a quiet surface. Left for here:
+// its plainer headline, and its actions, which are not words at the end of the
+// dialog but two buttons across the whole of its foot, each 64px high with its
+// words at its top: the one that dismisses in the theme's secondary gray
+// (_layers.scss), the one that confirms in the accent.
+
+// The space the core puts round a dialog's content, which the actions reach
+// across to the dialog's edges.
+$space: 24px;
+$action-height: 64px;
+
+@mixin styles {
+  main#app {
+    .spyne-dialog__headline {
+      font-size: 1.25rem;
+      font-weight: 400;
+      line-height: 1.75rem;
+      letter-spacing: 0;
+    }
+
+    .spyne-dialog__text {
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      letter-spacing: 0.01rem;
+    }
+
+    .spyne-dialog__actions {
+      flex-wrap: nowrap;
+      gap: 0;
+      margin: $space (-$space) (-$space);
+
+      .spyne-btn {
+        --_container: var(--spyne-color-accent);
+        --_label: var(--spyne-color-on-accent);
+        --_height: #{$action-height};
+
+        flex: 1 1 0;
+        align-items: flex-start;
+        min-inline-size: 0;
+        padding-block: 14px 0;
+        padding-inline: 16px;
+      }
+
+      // The one that dismisses, where the dialog has two.
+      .spyne-btn[data-answer='dismiss'] {
+        --_container: var(--carbon-secondary);
+        --_label: #ffffff;
+      }
+    }
+  }
+}

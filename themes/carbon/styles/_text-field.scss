@@ -1,0 +1,53 @@
+// The text field, as Carbon draws one.
+//
+// The theme's values put the label over the field, give the field a surface and
+// a line under it in place of a line round it, and make it 40px high. Left for
+// here: the size of what is typed, a field's surface where it stands on a page
+// item, and the focus and error indicators, which are a line round the whole
+// field.
+
+// The same controls the core's field styles name, so that a rule here weighs
+// what the core's does.
+$controls: "input:is([type='text'], [type='email'], [type='password'], [type='number'], [type='tel'], [type='url'], [type='search'], [type='date'], [type='time'], [type='datetime-local'], [type='month'], [type='week']), textarea, select";
+
+@mixin styles {
+  main#app {
+    // Each layer shows against the one under it. A page item is the quiet
+    // surface a field has on the page, so a field in one is the next layer
+    // (_layers.scss).
+    .spyne-page-item {
+      #{$controls} {
+        &,
+        &:focus {
+          background: var(--carbon-layer-02);
+        }
+      }
+    }
+
+    // The lines under a field begin at the field's edge, as its label does.
+    .spyne-contact-us__field-support,
+    .spyne-contact-us__field-error {
+      padding-inline: 0;
+    }
+
+    #{$controls} {
+      padding-block: 10px;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      letter-spacing: 0.01rem;
+
+      &:focus {
+        outline: 2px solid var(--spyne-color-focus-ring);
+        outline-offset: -2px;
+        box-shadow: none;
+      }
+
+      &:user-invalid,
+      &[aria-invalid='true'] {
+        outline: 2px solid var(--spyne-color-danger);
+        outline-offset: -2px;
+        box-shadow: none;
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+// The calendar, as Carbon draws its date picker.
+//
+// The theme's values make it flat-cornered on a quiet surface, with days 40px
+// square. Left for here: a day's states, which the core draws as a round layer
+// and this theme draws across the whole square, and today, which Carbon marks
+// with heavier words and a small square under the number in place of a line
+// round it.
+
+@mixin styles {
+  main#app .spyne-date-picker__day {
+    // The core's own colors for a day's states, in the square.
+    background:
+      linear-gradient(var(--_layer), var(--_layer)),
+      linear-gradient(var(--_fill), var(--_fill));
+
+    &[aria-current='date'] {
+      position: relative;
+      font-weight: 600;
+
+      &::after {
+        position: absolute;
+        inset-block-end: 6px;
+        inset-inline-start: 50%;
+        inline-size: 4px;
+        block-size: 4px;
+        background: currentColor;
+        content: '';
+        translate: -50% 0;
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+// The search bar, as Carbon draws its search field.
+//
+// The theme's values make it square and 40px high on a field's surface. Left for
+// here: the line under it, and its surface where it stands on a page item, which
+// is the next layer (_layers.scss).
+
+@mixin styles {
+  main#app {
+    .spyne-search-bar {
+      box-shadow: inset 0 -1px 0 var(--spyne-color-border-strong);
+    }
+
+    .spyne-page-item .spyne-search-bar {
+      background-color: var(--carbon-layer-02);
+    }
+  }
+}

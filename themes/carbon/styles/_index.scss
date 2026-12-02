@@ -1,0 +1,43 @@
+// The Carbon-based theme's own styles: what its values cannot say.
+//
+// A theme's values (themes/carbon.theme.json) set a component's sizes, spaces,
+// corners, colors and type, and choose between the ways of drawing the core
+// offers. What is left is drawn here, for the same classes the core draws, and
+// loaded after the core's styles, so a rule here stands over the core's.
+//
+// One mixin, `styles`, with every rule under main#app, as the core's are.
+@use 'accordion';
+@use 'app-bar';
+@use 'button';
+@use 'button-group';
+@use 'card';
+@use 'chips';
+@use 'date-picker';
+@use 'dialog';
+@use 'layers';
+@use 'menu';
+@use 'navigation';
+@use 'search';
+@use 'selection';
+@use 'table';
+@use 'tabs';
+@use 'text-field';
+
+@mixin styles {
+  @include layers.styles;
+  @include app-bar.styles;
+  @include navigation.styles;
+  @include button.styles;
+  @include button-group.styles;
+  @include card.styles;
+  @include text-field.styles;
+  @include selection.styles;
+  @include tabs.styles;
+  @include chips.styles;
+  @include dialog.styles;
+  @include menu.styles;
+  @include table.styles;
+  @include accordion.styles;
+  @include date-picker.styles;
+  @include search.styles;
+}
