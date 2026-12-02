@@ -50,7 +50,9 @@
       "tokens": [
         "badge"
       ],
-      "styles": []
+      "styles": [
+        "badge"
+      ]
     },
     {
       "id": "progress",
@@ -98,7 +100,9 @@
       "tokens": [
         "carousel-item"
       ],
-      "styles": []
+      "styles": [
+        "carousel"
+      ]
     },
     {
       "id": "dialog",
@@ -340,14 +344,18 @@
       "label": "Footer links",
       "group": "Others",
       "tokens": [],
-      "styles": []
+      "styles": [
+        "footer"
+      ]
     },
     {
       "id": "skip-link",
       "label": "Skip link",
       "group": "Others",
       "tokens": [],
-      "styles": []
+      "styles": [
+        "skip-link"
+      ]
     }
   ]
 }

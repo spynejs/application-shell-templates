@@ -1,7 +1,14 @@
 {
   "theme": {
     "name": "carbon",
-    "label": "Carbon-based"
+    "label": "Carbon-based",
+    "source": "IBM Carbon v11 (Apache-2.0). Colors: its White and Gray 100 themes, from packages/themes/tokens and packages/colors/tokens in github.com/carbon-design-system/carbon, read 2026-12-01. Component sizes checked against packages/styles/scss/components the same day for the button, tag, tabs, toggle, checkbox, radio button, modal, text input, tile, data table, slider, tooltip, toast, accordion, progress bar, search, calendar, content switcher and UI shell. Where this theme departs from Carbon is said in themes/carbon/NOTES.md. The type scale is Carbon's productive styles, from packages/type/scss/_styles.scss, read 2026-12-02. Every other value is worked out",
+    "standalone": true,
+    "from": null,
+    "packs": [
+      "material-symbols"
+    ],
+    "minimum": null
   },
   "default": "carbon",
   "components": [

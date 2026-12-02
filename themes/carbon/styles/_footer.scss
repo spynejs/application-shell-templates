@@ -1,0 +1,33 @@
+// The footer and its links. Carbon has no footer, so it is drawn with Carbon's
+// type and layers: it stands on the first layer, a column's title is the compact
+// heading (14px, semibold), and a link is compact body text (14px) in the
+// secondary text color, 32px tall.
+
+@mixin styles {
+  main#app {
+    #site-footer {
+      border-block-start-color: var(--spyne-color-border);
+      background-color: var(--spyne-color-surface-2);
+    }
+
+    .spyne-footer-links__title {
+      margin-block-end: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.125rem;
+      letter-spacing: 0.01rem;
+    }
+
+    .spyne-footer-link {
+      min-block-size: 32px;
+      font-size: 0.875rem;
+      font-weight: 400;
+      line-height: 1.125rem;
+      letter-spacing: 0.01rem;
+
+      &:active {
+        color: var(--spyne-color-text);
+      }
+    }
+  }
+}

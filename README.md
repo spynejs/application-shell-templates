@@ -71,10 +71,13 @@ light and a dark value. Type, corners, motion and elevation have names of the sa
 kind: `--spyne-type-body-large-size`, `--spyne-radius-medium`.
 
 A theme need not give them all. A theme starts from the default, or from the theme
-it names (`"extends"`), and can give eight values (`"minimum"`): `surface`, `text`, `accent`, `danger`, `font-brand`,
-`font-plain`, `radius` and `size-control`. `scripts/build-theme.mjs` works the
-other roles out of the four colors and scales every corner by the radius. Any role
-a theme writes out stands over the one worked out.
+it names (`"extends"`), and can give a few values (`"minimum"`): `surface`, `text`,
+`accent`, `danger`, `font-brand`, `font-plain`, `radius` and `size-control`. Each
+is optional, and one left out is the theme's it starts from: a theme that gives an
+accent and two typefaces is the default with those changed, corners and all.
+`scripts/build-theme.mjs` works the roles a color decides out of it, and, where a
+radius is given, scales every corner by it. Any role a theme writes out stands
+over the one worked out.
 
 `themes/example.theme.json` is the small theme to read. The default theme's file,
 `themes/carbon.theme.json`, is whole (`"standalone"`): it holds every value and
@@ -95,7 +98,9 @@ component one of three statuses for that theme:
 | `disabled` | It is not in this theme: it belongs to a pack the theme does not use, or the theme turns it off (`"disabled"` in its file, with a reason). |
 
 A gallery reads that file to mark what is the default's and to leave out what is
-not there.
+not there. The file also says what the theme is: its name, where its values
+are from, the theme it starts from, its packs, and the few values where it gives
+them.
 
 The Material theme's file is not written by hand. `npm run theme:extract` reads
 Material's design tokens from

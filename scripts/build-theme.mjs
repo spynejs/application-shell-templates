@@ -1,6 +1,6 @@
 // Writes the values the styles read from a theme file.
 //
-//   node scripts/build-theme.mjs            the Material theme
+//   node scripts/build-theme.mjs            the default theme
 //   node scripts/build-theme.mjs <name>     themes/<name>.theme.json
 //
 // A theme file holds a theme's values: the system's (color roles for light and
@@ -16,9 +16,10 @@
 // A theme file may be a whole theme, as Material's is, or say only where it
 // differs from another:
 //   "extends"     the name of the theme it starts from;
-//   "minimum"     the eight values a theme has to give (surface, text, accent,
+//   "minimum"     a few values a theme may give (surface, text, accent,
 //                 danger, font-brand, font-plain, radius, size-control), from
-//                 which every color role and every corner is worked out
+//                 which color roles and corners are worked out. Each is
+//                 optional, and one left out is the theme's it starts from
 //                 ("The minimum theme", below);
 //   "system", "components"
 //                 values written out, which stand over both.
@@ -195,16 +196,52 @@ function redirect(tokens) {
   });
 }
 
-// A scheme's colors: the roles of the list, and nothing from the theme it
-// starts from.
-function colorMap(scheme) {
+// The roles each of the four colors decides. A neutral is worked out of the
+// surface and the text together, so either one decides them all. A role in none
+// of these (a success, a warning) is never worked out: it is the theme's it
+// starts from, or one the theme writes.
+const NEUTRAL = /^(surface|text|border)(-|$)/;
+const DECIDES = {
+  surface: (role) => NEUTRAL.test(role),
+  text: (role) => NEUTRAL.test(role),
+  accent: (role) => /^(on-)?accent(-|$)/.test(role),
+  danger: (role) => /^(on-)?danger(-|$)/.test(role),
+};
+const COLORS = Object.keys(DECIDES);
+
+// A scheme's four colors: each the one a theme gives, or else the role of the
+// theme it starts from.
+function fourOf(given, roles, where) {
   return Object.fromEntries(
-    Object.entries(colorRoles(scheme)).map(([role, value]) => [
-      `spyne-color-${role}`,
-      value,
-    ]),
+    COLORS.map((key) => {
+      const value = given[key] ?? roles[`spyne-color-${key}`];
+      if (!/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(value || '')) {
+        throw new Error(
+          `${where}: no ${key} to work the colors out of (${value || 'none'})`,
+        );
+      }
+      return [key, value];
+    }),
   );
 }
+
+// A scheme's colors, over those of the theme it starts from: the roles that the
+// colors a theme gives decide, each worked out anew, and every other role left
+// as it was. `given` is the colors a theme gives for this scheme; `four` is all
+// four, to work a role out of.
+function colorMap(roles, four, given) {
+  const worked = colorRoles(four);
+  const map = { ...roles };
+  Object.entries(worked).forEach(([role, value]) => {
+    if (COLORS.some((key) => key in given && DECIDES[key](role))) {
+      map[`spyne-color-${role}`] = value;
+    }
+  });
+  return map;
+}
+
+// A role outside the list, under a design system's own name.
+const outsideRole = (key) => !key.startsWith('spyne-color-');
 
 // One length, or several with spaces between, each made `factor` times as long.
 // A corner that is a whole side round (9999px, 50%) is a pill at any radius and
@@ -261,33 +298,86 @@ function scaleCorners(tokens, proportions, factor) {
 const family = (value) =>
   value.includes(',') && !value.startsWith('(') ? `(${value})` : value;
 
-// The radius a theme gives is its medium corner (`cornerProportions`, above).
-function applyMinimum(theme, minimum) {
+// A theme's few values, over the theme it starts from. Each is its own to give
+// or to leave out, and one left out is the theme's it starts from.
+//
+// The colors. A color a theme gives decides the roles worked out of it
+// (`DECIDES`), in light and in dark; where a theme gives no dark value for it,
+// the dark one is worked out of the light (`darkOf`). A theme that gives all
+// four names no design system: a role outside the list is dropped, and so are
+// the other names for its properties.
+//
+// The radius is the theme's medium corner (`cornerProportions`, above). A theme
+// that gives none keeps every corner of the theme it starts from.
+function applyMinimum(theme, minimum, where) {
   const { system, components } = theme;
-  const light = minimum;
-  const dark = { ...darkOf(minimum), ...(minimum.dark || {}) };
+  const givenDark = minimum.dark || {};
+  const given = Object.fromEntries(
+    COLORS.filter((key) => key in minimum).map((key) => [key, minimum[key]]),
+  );
+  const any = COLORS.some((key) => key in given || key in givenDark);
 
-  system['color-light'] = colorMap(light);
-  system['color-dark'] = colorMap(dark);
-  // No other names for its properties, and no role outside the list.
-  system.alias = {};
-  redirect(components);
-  system['color-derived'] = {
-    ...system['color-derived'],
-    'spyne-color-focus-ring': 'var(--spyne-color-accent)',
-  };
+  if (any) {
+    const before = {
+      light: system['color-light'] || {},
+      dark: system['color-dark'] || {},
+    };
+    const light = fourOf(given, before.light, where);
+    const worked = darkOf(light);
+    // In dark, a color is the one given for dark; or the one worked out of the
+    // light, where the theme gives the light one or its fellow neutral; or the
+    // one of the theme it starts from.
+    const fromLight = Object.fromEntries(
+      COLORS.filter((key) =>
+        COLORS.some(
+          (other) =>
+            other in given && DECIDES[other](key) && DECIDES[key](other),
+        ),
+      ).map((key) => [key, worked[key]]),
+    );
+    const darkGiven = { ...fromLight, ...givenDark };
+    const dark = fourOf(darkGiven, before.dark, `${where} (dark)`);
 
-  system.static['spyne-font-brand'] = family(minimum['font-brand']);
-  system.static['spyne-font-plain'] = family(minimum['font-plain']);
+    system['color-light'] = colorMap(before.light, light, given);
+    system['color-dark'] = colorMap(before.dark, dark, darkGiven);
 
-  const proportions = cornerProportions();
-  const factor = parseFloat(minimum.radius) / CORNER_MEDIUM;
-  Object.keys(system.static)
-    .filter((key) => key.startsWith('spyne-radius-'))
+    if (COLORS.every((key) => key in given)) {
+      ['color-light', 'color-dark'].forEach((scheme) => {
+        Object.keys(system[scheme])
+          .filter(outsideRole)
+          .forEach((key) => delete system[scheme][key]);
+      });
+      system.alias = {};
+      redirect(components);
+    }
+    // The line round what has focus follows an accent a theme gives, in place
+    // of one the theme it starts from wrote for a scheme.
+    if ('accent' in given || 'accent' in givenDark) {
+      delete system['color-light']['spyne-color-focus-ring'];
+      delete system['color-dark']['spyne-color-focus-ring'];
+      system['color-derived'] = {
+        ...system['color-derived'],
+        'spyne-color-focus-ring': 'var(--spyne-color-accent)',
+      };
+    }
+  }
+
+  ['font-brand', 'font-plain']
+    .filter((key) => key in minimum)
     .forEach((key) => {
-      system.static[key] = scaled(proportions.static[key], factor);
+      system.static[`spyne-${key}`] = family(minimum[key]);
     });
-  scaleCorners(components, proportions.components, factor);
+
+  if ('radius' in minimum) {
+    const proportions = cornerProportions();
+    const factor = parseFloat(minimum.radius) / CORNER_MEDIUM;
+    Object.keys(system.static)
+      .filter((key) => key.startsWith('spyne-radius-'))
+      .forEach((key) => {
+        system.static[key] = scaled(proportions.static[key], factor);
+      });
+    scaleCorners(components, proportions.components, factor);
+  }
 }
 
 function merge(into, from) {
@@ -301,7 +391,8 @@ function merge(into, from) {
   return into;
 }
 
-const REQUIRED = [
+// The values a theme may give in `minimum`. Each is optional.
+const FEW = [
   'surface',
   'text',
   'accent',
@@ -335,11 +426,20 @@ function resolved(themeName) {
     : { system: {}, components: {}, own: new Set(), disabled: {} };
 
   if (file.minimum) {
-    const missing = REQUIRED.filter((key) => !(key in file.minimum));
-    if (missing.length) {
-      throw new Error(`${fileOf(themeName)}: no ${missing.join(', ')}`);
+    const unknown = [
+      ...Object.keys(file.minimum).filter(
+        (key) => key !== 'dark' && !FEW.includes(key),
+      ),
+      ...Object.keys(file.minimum.dark || {})
+        .filter((key) => !COLORS.includes(key))
+        .map((key) => `dark.${key}`),
+    ];
+    if (unknown.length) {
+      throw new Error(
+        `${fileOf(themeName)}: minimum has no ${unknown.join(', ')}`,
+      );
     }
-    applyMinimum(theme, file.minimum);
+    applyMinimum(theme, file.minimum, fileOf(themeName));
   }
 
   merge(theme.system, file.system);
@@ -363,6 +463,7 @@ function resolved(themeName) {
     version: file.version,
     source: file.source,
     from: parent,
+    minimum: file.minimum || null,
     standalone: file.standalone === true,
     own,
     styleFolders: [
@@ -580,7 +681,18 @@ const statusOf = (component) => {
 };
 
 const status = {
-  theme: { name: theme.name, label: theme.label },
+  // The theme itself: where its values are from, the theme it starts from
+  // (none, for one that is whole), the packs it uses, and the few values it
+  // gives where it gives them.
+  theme: {
+    name: theme.name,
+    label: theme.label,
+    source: theme.source || '',
+    standalone: theme.standalone,
+    from: theme.from,
+    packs: theme.packs,
+    minimum: theme.minimum,
+  },
   default: DEFAULT,
   components: catalog.components.map((component) => ({
     id: component.id,

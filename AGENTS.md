@@ -72,7 +72,7 @@ A theme is `themes/<name>.theme.json`, with a folder `themes/<name>/` beside it 
 | `standalone` | `true` for a theme that is whole and starts from nothing: the default and the Material theme. `npm run theme -- <name> --standalone` writes a theme's file out so |
 | `disabled` | components this theme does not have, each with a reason: `{ "carousel": "…" }`. The names are the ids of `themes/catalog.json` |
 | `packs` | the folders of `src/packs/` it uses; left out, the packs of the theme it starts from; `[]` for none |
-| `minimum` | the eight values a theme has to give: `surface`, `text`, `accent`, `danger`, `font-brand`, `font-plain`, `radius`, `size-control`, with a `dark` object for the four colors in dark. Every color role is worked out of the four colors, and every corner is Material's corner for the same token, scaled by the radius over 12px (`scripts/build-theme.mjs`) |
+| `minimum` | a few values a theme may give, each optional: `surface`, `text`, `accent`, `danger`, `font-brand`, `font-plain`, `radius`, `size-control`, with a `dark` object for the four colors in dark. One left out is the theme's it starts from. A color given decides the roles worked out of it (an accent: every `accent` role; the surface or the text: every surface, text and border role), and a radius given makes every corner Material's corner for the same token, scaled by the radius over 12px; with no radius the corners are those of the theme it starts from (`scripts/build-theme.mjs`) |
 | `system` | system values written out, which stand over what was worked out: `color-light` and `color-dark` (roles, by custom-property name without the `--`), `color-derived`, `static` (type, corners, motion, elevation) |
 | `components` | component tokens written out, by component and then by key, as the Material theme's file has them |
 
@@ -711,12 +711,16 @@ Seven things that are not obvious:
 - **Which layout a window gets is a media query**, and a count or a state the styles need is an attribute on an element. The bar is a bar, a rail, or not there, with no script listening to the window.
 - **Check it in light and in dark, at 375px, 700px and 1200px**, then run `npm run lint`, `npm test` and `npm run build`.
 
-### The rest: material.spynejs.com
+### The rest: two sites
 
-The Material template this app began as has a site, **https://material.spynejs.com**, where every component and feature has a page set out for agents: every key with an example to copy, the classes and custom properties, each action's payload, and the files and methods by name. **Before changing how one of the things above works, or writing a style that uses color, type, shape, elevation or motion, read its page there.**
+**How a component looks is this app's theme, and nothing else.** The theme that is built is named in `src/static/data/theme-status.json`, its values are in `themes/<name>.theme.json`, and its own styles are in `themes/<name>/styles/`. Before writing a style that uses color, type, shape or elevation, read those, and read `themes/carbon/NOTES.md` where the theme is the default or starts from it.
+
+**https://templates.spynejs.com** shows every component as the default theme draws it, a page each, with what the theme makes of it. It is a site to look at: it has no pages set out for agents, so the files above are what to read.
+
+**https://material.spynejs.com** is the site of the Material template this app began as, where every component and feature has a page set out for agents: every key of the model with an example to copy, each action's payload, and how a component behaves. **Read a page there for the keys a model takes and for behavior, and not for how anything looks**: it describes Material Design 3, and this app may be drawn by another theme.
 
 - `https://material.spynejs.com/llms.txt` is the index: every page, with one line on each. Start there.
 - A page's Markdown is at its own address with `.md` added: `https://material.spynejs.com/components/buttons.md`. Fetch the `.md`: the site draws its pages in the browser, so a page's own address holds only a pointer to it.
 - `https://material.spynejs.com/llms-full.txt` is every page in one file; `https://material.spynejs.com/material.json` is the same facts as data.
 
-The site describes the Material template as it was last published, and this app has moved on from it. Its keys of the model and its behavior are still what this app has. Its names are not: where the site writes a class such as `btn`, this app writes `spyne-btn`; where it writes `--md-sys-color-primary`, this app reads `--spyne-color-accent`; where it writes `CHANNEL_MATERIAL`, this app has `CHANNEL_TEMPLATE_UI`; and the ripple and the transitions between pages it describes are not here. Where the site and this repo differ, this repo is what this app has.
+That site describes the Material template as it was last published, and this app has moved on from it. Its keys of the model and its behavior are still what this app has. Its names are not: where the site writes a class such as `btn`, this app writes `spyne-btn`; where it writes `--md-sys-color-primary`, this app reads `--spyne-color-accent`; where it writes `CHANNEL_MATERIAL`, this app has `CHANNEL_TEMPLATE_UI`; and the ripple and the transitions between pages it describes are not here. Its floating action button, navigation bar and navigation rail are in this app only where the theme uses the `material` pack. Where the site and this repo differ, this repo is what this app has.

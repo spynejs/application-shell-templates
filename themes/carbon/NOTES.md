@@ -11,7 +11,7 @@ Read on 2026-12-01 from `github.com/carbon-design-system/carbon`, branch `main`.
   `packages/themes/tokens/themes/`, resolved through
   `packages/colors/tokens/colors.tokens.json`.
 - **Sizes and drawing** of the button, tag, tabs, toggle, checkbox, radio button,
-  modal, text input, tile, data table, slider and UI shell: the files of
+  modal, text input, tile, data table, slider, badge indicator and UI shell: the files of
   `packages/styles/scss/components/`.
 
 ## Which Carbon token each role takes
@@ -39,19 +39,38 @@ Read on 2026-12-01 from `github.com/carbon-design-system/carbon`, branch `main`.
 
 Roles not in this table are worked out from these by `scripts/build-theme.mjs`.
 
+## The type scale
+
+The core's fifteen type roles take Carbon's productive type styles
+(`packages/type/scss/_styles.scss`, read 2026-12-02). An emphasized role is the
+same style at weight 600.
+
+| Role | Carbon style | Size / line | Weight |
+| --- | --- | --- | --- |
+| `display-large` | `heading-07` | 54 / 64 | 300 |
+| `display-medium` | `heading-06` | 42 / 50 | 300 |
+| `display-small`, `headline-large` | `heading-05` | 32 / 40 | 400 |
+| `headline-medium` | `heading-04` | 28 / 36 | 400 |
+| `headline-small`, `title-large` | `heading-03` | 20 / 28 | 400 |
+| `title-medium` | `heading-02` | 16 / 24 | 600 |
+| `title-small` | `heading-01` | 14 / 20 | 600 |
+| `body-large` | `body-02` | 16 / 24 | 400 |
+| `body-medium` | `body-01` | 14 / 20 | 400 |
+| `body-small` | `helper-text-01` | 12 / 16 | 400 |
+| `label-large` | `body-compact-01` | 14 / 18 | 400 |
+| `label-medium`, `label-small` | `label-01` | 12 / 16 | 400 |
+
+Carbon has fewer steps than the core has roles, so some roles share a style.
+
 ## It is the default theme
 
 This theme is the one built when none is named, and the one a theme starts from
 when it names no other. Its file is whole: it holds every value, and starts from
-nothing. It was written out from a theme that started from Material's, so the
-values of the components it never restyled are still Material's numbers, with
-this theme's colors and square corners:
-
-- the badge, the carousel, the icon's size, the focus indicator, the footer's
-  links and the skip link.
+nothing. It was written out from a theme that started from Material's, and every
+component has since been given Carbon's values or styles of this theme's own.
 
 A theme that starts from this one and says nothing about a component gets what
-is here, those included.
+is here.
 
 ## Where it departs from Carbon
 
@@ -83,5 +102,13 @@ is here, those included.
   square on its quiet surface.
 - **The snackbar** is Carbon's toast without the colored line at its edge that
   says what kind of notice it is.
+- **The carousel and the footer** have no counterpart in Carbon. They are drawn
+  with Carbon's type and layers: square pictures with a compact heading over
+  them, and a footer on the first layer.
+- **The focus line** round a link or a control that has no focus of its own is
+  2px in the focus color, 1px outside it. Carbon draws most of its own inside
+  the edge.
+- **Icons** are 20px where nothing else sizes them, and Material Symbols, not
+  Carbon's own icons.
 - **The calendar** keeps the core's size and its two selects for the month and
   the year.

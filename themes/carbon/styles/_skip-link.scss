@@ -1,0 +1,35 @@
+// The link that skips to the content, as Carbon draws its own in the header:
+// in the window's corner, 48px tall, on the page's surface, with a 4px line in
+// the focus color round it.
+//
+// The core draws it as a filled button and moves it into the window while it
+// has the focus. Here it keeps the move and loses the button.
+
+@mixin styles {
+  main#app {
+    .spyne-skip-link.spyne-btn {
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      box-sizing: border-box;
+      min-block-size: 48px;
+      block-size: 48px;
+      padding: 0 16px;
+      border: 4px solid var(--spyne-color-focus-ring);
+      border-radius: 0;
+      background-color: var(--spyne-color-surface);
+      box-shadow: none;
+      color: var(--spyne-color-text-muted);
+      font-size: 0.875rem;
+      font-weight: 400;
+      // Above the window: its own height.
+      transform: translateY(-100%);
+
+      &:focus,
+      &:focus-visible {
+        outline: none;
+        box-shadow: none;
+        transform: none;
+      }
+    }
+  }
+}

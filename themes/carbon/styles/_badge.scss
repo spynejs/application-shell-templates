@@ -1,0 +1,18 @@
+// A badge, as Carbon draws its badge indicator.
+//
+// The theme's values make the dot 8px, the count 16px tall, and the count's
+// words white on the error color in both schemes.
+//
+// Left for here: the count's words, which are Carbon's helper text (12px on a
+// 16px line) and not the core's smallest label.
+
+@mixin styles {
+  main#app {
+    .spyne-badge--large {
+      font-size: 0.75rem;
+      font-weight: 400;
+      line-height: 1rem;
+      letter-spacing: 0.02rem;
+    }
+  }
+}

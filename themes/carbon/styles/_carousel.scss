@@ -1,0 +1,20 @@
+// The carousel. Carbon has none, so it is drawn with what Carbon gives a tile
+// that holds a picture.
+//
+// The theme's values make an item square and put the focus line inside the
+// row's edge.
+//
+// Left for here: an item's words, which are Carbon's compact heading (14px,
+// semibold) and not the core's medium title, and the room round them.
+
+@mixin styles {
+  main#app {
+    .spyne-carousel__label {
+      padding: 32px 16px 16px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.125rem;
+      letter-spacing: 0.01rem;
+    }
+  }
+}

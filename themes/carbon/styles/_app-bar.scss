@@ -30,6 +30,12 @@ $height: 48px;
       letter-spacing: 0.01rem;
     }
 
+    // Anything else in the bar that takes the focus, such as the site's name:
+    // the bar is dark in both schemes, so its focus line is light in both.
+    :is(a, button):focus-visible {
+      outline-color: $text;
+    }
+
     .spyne-site-nav {
       gap: 0;
     }

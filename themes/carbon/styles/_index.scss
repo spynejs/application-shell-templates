@@ -8,17 +8,21 @@
 // One mixin, `styles`, with every rule under main#app, as the core's are.
 @use 'accordion';
 @use 'app-bar';
+@use 'badge';
 @use 'button';
 @use 'button-group';
 @use 'card';
+@use 'carousel';
 @use 'chips';
 @use 'date-picker';
 @use 'dialog';
+@use 'footer';
 @use 'layers';
 @use 'menu';
 @use 'navigation';
 @use 'search';
 @use 'selection';
+@use 'skip-link';
 @use 'table';
 @use 'tabs';
 @use 'text-field';
@@ -40,4 +44,8 @@
   @include accordion.styles;
   @include date-picker.styles;
   @include search.styles;
+  @include badge.styles;
+  @include carousel.styles;
+  @include footer.styles;
+  @include skip-link.styles;
 }
