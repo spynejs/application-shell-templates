@@ -51,6 +51,7 @@ const pageTransitionFromRoute = ({
 const routeFromPayload = ({ routeData = {} }) => ({
   pageId: routeData.pageId ?? '',
   topicId: routeData.topicId ?? '',
+  optionId: routeData.optionId ?? '',
 });
 
 export class ChannelTemplateUiTraits extends SpyneTrait {
