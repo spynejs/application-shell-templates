@@ -9,6 +9,7 @@ import { DialogHostView } from 'components/core/dialog-host-view.js';
 import { SearchHostView } from 'components/core/search-host-view.js';
 import { TooltipHostView } from 'components/core/tooltip-host-view.js';
 import { LocalStorageNullView } from 'components/ui-elements/null-views/local-storage-null-view.js';
+import { PageTitleNullView } from 'components/ui-elements/null-views/page-title-null-view.js';
 import { packList } from 'traits/utils/packs.js';
 
 export class AppContainerTraits extends SpyneTrait {
@@ -66,6 +67,7 @@ export class AppContainerTraits extends SpyneTrait {
     packList('frameViews').forEach((View) => this.appendView(new View()));
     this.appendView(new TooltipHostView());
     new LocalStorageNullView().appendToNull();
+    new PageTitleNullView().appendToNull();
     packList('nullViews').forEach((View) => new View().appendToNull());
   }
 }
