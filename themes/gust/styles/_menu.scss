@@ -1,0 +1,11 @@
+// The menu: a line round it and a shadow, as something that opens over the page.
+
+@use 'sass:map';
+@use 'scales';
+
+@mixin styles {
+  main#app .spyne-menu {
+    border: 1px solid var(--spyne-color-border);
+    box-shadow: map.get(scales.$shadow, 'lg');
+  }
+}

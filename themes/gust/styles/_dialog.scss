@@ -1,0 +1,10 @@
+// The dialog: its shadow, the largest but one of the scale.
+
+@use 'sass:map';
+@use 'scales';
+
+@mixin styles {
+  main#app .spyne-dialog__container {
+    box-shadow: map.get(scales.$shadow, 'xl');
+  }
+}

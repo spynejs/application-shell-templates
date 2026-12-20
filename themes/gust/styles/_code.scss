@@ -1,0 +1,14 @@
+// Code: its typeface, the monospace stack of the scale.
+
+@use 'sass:map';
+@use 'scales';
+
+@mixin styles {
+  main#app {
+    --font-mono: #{map.get(scales.$font, 'mono')};
+
+    .spyne-codeblock code {
+      font-family: map.get(scales.$font, 'mono');
+    }
+  }
+}

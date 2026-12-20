@@ -1,0 +1,10 @@
+// The snackbar: its shadow.
+
+@use 'sass:map';
+@use 'scales';
+
+@mixin styles {
+  main#app .spyne-snackbar {
+    box-shadow: map.get(scales.$shadow, 'lg');
+  }
+}

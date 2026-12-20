@@ -15,6 +15,12 @@
 @use '00-spynejs-design-system/tokens/material-typeface' with (
   $STATIC_DIR: $STATIC_DIR
 );
+@use '00-spynejs-design-system/tokens/plex-typeface' with (
+  $STATIC_DIR: $STATIC_DIR
+);
+@use '00-spynejs-design-system/tokens/inter-typeface' with (
+  $STATIC_DIR: $STATIC_DIR
+);
 
 @use '~node_modules/highlight.js/scss/qtcreator-dark';
 

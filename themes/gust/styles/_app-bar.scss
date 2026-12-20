@@ -1,0 +1,11 @@
+// The app bar.
+//
+// The theme's values make the bar the page's surface, 64px high, with its title
+// and icons in the text's colors. Left for here: the line under it, which is
+// what marks its edge where the bar and the page are one color.
+
+@mixin styles {
+  main#app header#site-header {
+    border-block-end: 1px solid var(--spyne-color-border);
+  }
+}

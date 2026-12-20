@@ -1,0 +1,11 @@
+// The calendar: a line round it and a shadow, as a menu has.
+
+@use 'sass:map';
+@use 'scales';
+
+@mixin styles {
+  main#app .spyne-date-picker {
+    border: 1px solid var(--spyne-color-border);
+    box-shadow: map.get(scales.$shadow, 'lg');
+  }
+}

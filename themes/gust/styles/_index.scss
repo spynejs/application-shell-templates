@@ -1,0 +1,44 @@
+// Gust's own styles: what its values cannot say.
+//
+// The theme's values (themes/gust.theme.json) set colors, type, corners and a
+// few sizes. What is left is drawn here, for the same classes the core draws,
+// and loaded after the core's styles, so a rule here stands over the core's.
+// It is mostly shadows: the core draws a shadow from a height, and this theme's
+// shadows are whole values of a scale. Code's typeface is here too. Every scale value is read from
+// _scales.scss by name, and none is written out.
+//
+// One mixin, `styles`, with every rule under main#app, as the core's are.
+@use 'app-bar';
+@use 'button';
+@use 'card';
+@use 'code';
+@use 'date-picker';
+@use 'dialog';
+@use 'layers';
+@use 'menu';
+@use 'snackbar';
+
+@mixin styles {
+  // The notice the values' license asks to go with them, kept in a build's
+  // stylesheet: a comment that begins with `!` is not taken out.
+  /*! The Gust theme's color, type, corner, spacing and shadow values are from the default theme of Tailwind CSS 4.3.5. Gust is an independent work, not affiliated with or endorsed by Tailwind Labs.
+
+MIT License
+
+Copyright (c) Tailwind Labs, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. */
+  @include layers.styles;
+  @include app-bar.styles;
+  @include button.styles;
+  @include card.styles;
+  @include code.styles;
+  @include dialog.styles;
+  @include menu.styles;
+  @include date-picker.styles;
+  @include snackbar.styles;
+}

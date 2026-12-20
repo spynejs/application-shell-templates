@@ -1,0 +1,28 @@
+// Inter, self-hosted. No font is loaded from a CDN.
+//
+// The Gust theme's typeface tokens (spyne-font-brand and spyne-font-plain in
+// themes/gust.theme.json) both name Inter first. The files are the Latin subset
+// from inter-ui 4.1.1, the package of the typeface's own project (SIL OFL 1.1,
+// copyright The Inter Project Authors; the licence is in
+// static/fonts/licenses/Inter.OFL.txt), copied into static/fonts/ under names
+// of this project's own. The files themselves are as published.
+//
+// Weights: 400, 500, 600 and 700, which are the four Gust's type styles ask
+// for.
+//
+// A typeface that is declared and not used is not fetched, so a theme that
+// names another typeface loads none of these files.
+//
+// webpack does not rewrite url() in stylesheets, so the path is built from
+// $STATIC_DIR, which app.scss passes in: `with ($STATIC_DIR: $STATIC_DIR)`.
+$STATIC_DIR: './static/' !default;
+
+@each $weight in (400, 500, 600, 700) {
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: $weight;
+    font-display: swap;
+    src: url('#{$STATIC_DIR}fonts/inter-#{$weight}.woff2') format('woff2');
+  }
+}

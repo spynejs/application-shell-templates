@@ -96,8 +96,9 @@ is here.
   32px.
 - **A menu's chosen item** has the accent's quiet surface. Carbon's has a gray one
   with the accent's line at its edge.
-- **IBM Plex Sans** is named and not bundled: where it is not installed the
-  typeface falls back.
+- **IBM Plex Sans** is bundled in its Latin 1 subset, in the five weights the
+  type styles ask for (`tokens/_plex-typeface.scss`). A character outside that
+  subset is drawn in the next typeface the theme names.
 - **Sheets** have no component of Carbon's own to follow: they are drawn flat and
   square on its quiet surface.
 - **The snackbar** is Carbon's toast without the colored line at its edge that

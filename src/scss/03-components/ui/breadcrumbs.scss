@@ -17,6 +17,16 @@
     pointer-events: all;
   }
 
+  // On a phone the trail stands closer under the bar, and where a page has no
+  // crumb to show (the home page) it takes no room at all.
+  @media (width < 600px) {
+    padding-block-start: 1rem;
+
+    &:not(:has(.spyne-breadcrumb-item:not(.spyne-breadcrumb-item--hidden))) {
+      display: none;
+    }
+  }
+
   h3 {
     color: var(--text-primary);
   }

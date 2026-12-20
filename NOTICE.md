@@ -2,7 +2,7 @@
 
 The MIT license in [LICENSE](LICENSE) covers this project's source code. It does
 **not** cover the photographs in `src/static/imgs/`, and the Material Design values,
-the Carbon values, the icons and the typeface come under licenses of their own. All
+the Carbon values, the Tailwind CSS values, the icons and the typeface come under licenses of their own. All
 are set out below.
 
 ## Material Design
@@ -48,8 +48,34 @@ copyright IBM Corp., under the
 is in this project: the values are written in `themes/carbon.theme.json` and the files
 of `themes/carbon/styles/`, and compiled into the stylesheet when that theme is built.
 [`themes/carbon/NOTES.md`](themes/carbon/NOTES.md) says which Carbon token each value
-is, and where the theme departs from Carbon. The typeface the theme names, IBM Plex
-Sans, is not included.
+is, and where the theme departs from Carbon. The typeface the theme names,
+[IBM Plex Sans](https://github.com/IBM/plex), copyright IBM Corp. with the reserved
+font name "Plex", is served from `src/static/fonts/` under the SIL Open Font License
+1.1: the Latin 1 subset of five weights, from `@ibm/plex-sans` 2.0.0, as published.
+The license is in `src/static/fonts/licenses/IBMPlexSans.OFL.txt`.
+
+## Tailwind CSS
+
+The Gust theme, which is in progress, takes its values from the default theme of
+[Tailwind CSS](https://tailwindcss.com), a framework by Tailwind Labs. It is an
+independent work, and is not affiliated with or endorsed by Tailwind Labs.
+
+Its colors, type sizes, corners, spaces and shadows are values of that default theme,
+copied as published from the file `theme.css` of the npm package
+[`tailwindcss`](https://github.com/tailwindlabs/tailwindcss) 4.3.5, copyright Tailwind
+Labs, Inc., under the [MIT License](https://github.com/tailwindlabs/tailwindcss/blob/main/LICENSE).
+The copy is `themes/gust/styles/_scales.scss`, which carries the license's notice in
+full. No package, compiler, plugin or utility class of Tailwind CSS is in this project,
+and none of its code runs in a build: the values are compiled into the stylesheet when
+that theme is built. [`themes/gust/MAPPING.md`](themes/gust/MAPPING.md) says which
+value each token takes.
+
+Tailwind's theme names no typeface of its own, only the system's. Gust puts
+[Inter](https://rsms.me/inter/) before that stack, which is this project's choice and
+not a value of Tailwind's. Inter, copyright The Inter Project Authors, is served from
+`src/static/fonts/` under the SIL Open Font License 1.1: the Latin subset of four
+weights, from `inter-ui` 4.1.1, as published. The license is in
+`src/static/fonts/licenses/Inter.OFL.txt`.
 
 ## Photographs
 

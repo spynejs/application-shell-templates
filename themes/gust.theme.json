@@ -1,0 +1,433 @@
+{
+  "name": "gust",
+  "label": "Gust",
+  "version": 1,
+  "stage": "In progress",
+  "scope": "The scales of Tailwind CSS’s default theme on SpyneJS components. Styling is in SCSS, without utility classes. Not affiliated with Tailwind Labs.",
+  "about": "The color, type, corner and shadow scales of Tailwind CSS’s default theme, on the same components. Not every component is drawn in its own way yet.",
+  "origin": {
+    "label": "Tailwind CSS",
+    "url": "https://tailwindcss.com"
+  },
+  "source": "The default theme of Tailwind CSS 4.3.5 (MIT License, copyright Tailwind Labs, Inc.): its color, type, corner, spacing and shadow scales, from the package's theme.css, read 2026-12-09 and copied into themes/gust/styles/_scales.scss. Neutral: slate. Primary: indigo. Which value each token takes is in themes/gust/MAPPING.md. What this theme does not write is the default theme's. An independent work, not affiliated with or endorsed by Tailwind Labs",
+  "system": {
+    "color-light": {
+      "spyne-color-surface": "#fff",
+      "spyne-color-surface-1": "#fff",
+      "spyne-color-surface-2": "oklch(98.4% 0.003 247.858)",
+      "spyne-color-surface-3": "oklch(98.4% 0.003 247.858)",
+      "spyne-color-surface-4": "oklch(96.8% 0.007 247.896)",
+      "spyne-color-surface-5": "oklch(92.9% 0.013 255.508)",
+      "spyne-color-surface-inverse": "oklch(27.9% 0.041 260.031)",
+      "spyne-color-scrim": "#000",
+      "spyne-color-shadow": "#000",
+      "spyne-color-text": "oklch(20.8% 0.042 265.755)",
+      "spyne-color-text-muted": "oklch(44.6% 0.043 257.281)",
+      "spyne-color-text-inverse": "#fff",
+      "spyne-color-border": "oklch(92.9% 0.013 255.508)",
+      "spyne-color-border-strong": "oklch(55.4% 0.046 257.417)",
+      "spyne-color-accent": "oklch(51.1% 0.262 276.966)",
+      "spyne-color-on-accent": "#fff",
+      "spyne-color-accent-container": "oklch(93% 0.034 272.788)",
+      "spyne-color-on-accent-container": "oklch(35.9% 0.144 278.697)",
+      "spyne-color-accent-text": "oklch(51.1% 0.262 276.966)",
+      "spyne-color-accent-2": "oklch(58.5% 0.233 277.117)",
+      "spyne-color-on-accent-2": "#fff",
+      "spyne-color-accent-2-container": "oklch(96.2% 0.018 272.314)",
+      "spyne-color-on-accent-2-container": "oklch(45.7% 0.24 277.023)",
+      "spyne-color-accent-3": "oklch(44.6% 0.043 257.281)",
+      "spyne-color-on-accent-3": "#fff",
+      "spyne-color-accent-3-container": "oklch(92.9% 0.013 255.508)",
+      "spyne-color-on-accent-3-container": "oklch(27.9% 0.041 260.031)",
+      "spyne-color-danger": "oklch(57.7% 0.245 27.325)",
+      "spyne-color-on-danger": "#fff",
+      "spyne-color-danger-container": "oklch(93.6% 0.032 17.717)",
+      "spyne-color-on-danger-container": "oklch(39.6% 0.141 25.723)",
+      "spyne-color-success": "oklch(62.7% 0.194 149.214)",
+      "spyne-color-warning": "oklch(76.9% 0.188 70.08)",
+      "spyne-color-info": "oklch(58.8% 0.158 241.966)",
+      "spyne-color-focus-ring": "oklch(51.1% 0.262 276.966)"
+    },
+    "color-dark": {
+      "spyne-color-surface": "oklch(12.9% 0.042 264.695)",
+      "spyne-color-surface-1": "oklch(12.9% 0.042 264.695)",
+      "spyne-color-surface-2": "oklch(20.8% 0.042 265.755)",
+      "spyne-color-surface-3": "oklch(20.8% 0.042 265.755)",
+      "spyne-color-surface-4": "oklch(27.9% 0.041 260.031)",
+      "spyne-color-surface-5": "oklch(37.2% 0.044 257.287)",
+      "spyne-color-surface-inverse": "oklch(96.8% 0.007 247.896)",
+      "spyne-color-scrim": "#000",
+      "spyne-color-shadow": "#000",
+      "spyne-color-text": "oklch(98.4% 0.003 247.858)",
+      "spyne-color-text-muted": "oklch(70.4% 0.04 256.788)",
+      "spyne-color-text-inverse": "oklch(20.8% 0.042 265.755)",
+      "spyne-color-border": "oklch(27.9% 0.041 260.031)",
+      "spyne-color-border-strong": "oklch(55.4% 0.046 257.417)",
+      "spyne-color-accent": "oklch(58.5% 0.233 277.117)",
+      "spyne-color-on-accent": "#fff",
+      "spyne-color-accent-container": "oklch(25.7% 0.09 281.288)",
+      "spyne-color-on-accent-container": "oklch(87% 0.065 274.039)",
+      "spyne-color-accent-text": "oklch(67.3% 0.182 276.935)",
+      "spyne-color-accent-2": "oklch(67.3% 0.182 276.935)",
+      "spyne-color-on-accent-2": "oklch(12.9% 0.042 264.695)",
+      "spyne-color-accent-2-container": "oklch(25.7% 0.09 281.288)",
+      "spyne-color-on-accent-2-container": "oklch(78.5% 0.115 274.713)",
+      "spyne-color-accent-3": "oklch(70.4% 0.04 256.788)",
+      "spyne-color-on-accent-3": "oklch(12.9% 0.042 264.695)",
+      "spyne-color-accent-3-container": "oklch(27.9% 0.041 260.031)",
+      "spyne-color-on-accent-3-container": "oklch(92.9% 0.013 255.508)",
+      "spyne-color-danger": "oklch(70.4% 0.191 22.216)",
+      "spyne-color-on-danger": "oklch(12.9% 0.042 264.695)",
+      "spyne-color-danger-container": "oklch(25.8% 0.092 26.042)",
+      "spyne-color-on-danger-container": "oklch(88.5% 0.062 18.334)",
+      "spyne-color-success": "oklch(79.2% 0.209 151.711)",
+      "spyne-color-warning": "oklch(82.8% 0.189 84.429)",
+      "spyne-color-info": "oklch(74.6% 0.16 232.661)",
+      "spyne-color-focus-ring": "oklch(67.3% 0.182 276.935)"
+    },
+    "static": {
+      "spyne-font-brand": "('Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji')",
+      "spyne-font-plain": "('Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji')",
+      "spyne-font-weight-regular": "400",
+      "spyne-font-weight-medium": "500",
+      "spyne-font-weight-bold": "700",
+      "spyne-type-display-large-size": "3.75rem",
+      "spyne-type-display-large-line-height": "3.75rem",
+      "spyne-type-display-large-tracking": "-0.025em",
+      "spyne-type-display-large-weight": "600",
+      "spyne-type-emphasized-display-large-size": "3.75rem",
+      "spyne-type-emphasized-display-large-line-height": "3.75rem",
+      "spyne-type-emphasized-display-large-tracking": "-0.025em",
+      "spyne-type-emphasized-display-large-weight": "700",
+      "spyne-type-display-medium-size": "3rem",
+      "spyne-type-display-medium-line-height": "3rem",
+      "spyne-type-display-medium-tracking": "-0.025em",
+      "spyne-type-display-medium-weight": "600",
+      "spyne-type-emphasized-display-medium-size": "3rem",
+      "spyne-type-emphasized-display-medium-line-height": "3rem",
+      "spyne-type-emphasized-display-medium-tracking": "-0.025em",
+      "spyne-type-emphasized-display-medium-weight": "700",
+      "spyne-type-display-small-size": "2.25rem",
+      "spyne-type-display-small-line-height": "2.5rem",
+      "spyne-type-display-small-tracking": "-0.025em",
+      "spyne-type-display-small-weight": "600",
+      "spyne-type-emphasized-display-small-size": "2.25rem",
+      "spyne-type-emphasized-display-small-line-height": "2.5rem",
+      "spyne-type-emphasized-display-small-tracking": "-0.025em",
+      "spyne-type-emphasized-display-small-weight": "700",
+      "spyne-type-headline-large-size": "1.875rem",
+      "spyne-type-headline-large-line-height": "2.25rem",
+      "spyne-type-headline-large-tracking": "-0.025em",
+      "spyne-type-headline-large-weight": "600",
+      "spyne-type-emphasized-headline-large-size": "1.875rem",
+      "spyne-type-emphasized-headline-large-line-height": "2.25rem",
+      "spyne-type-emphasized-headline-large-tracking": "-0.025em",
+      "spyne-type-emphasized-headline-large-weight": "700",
+      "spyne-type-headline-medium-size": "1.5rem",
+      "spyne-type-headline-medium-line-height": "2rem",
+      "spyne-type-headline-medium-tracking": "-0.025em",
+      "spyne-type-headline-medium-weight": "600",
+      "spyne-type-emphasized-headline-medium-size": "1.5rem",
+      "spyne-type-emphasized-headline-medium-line-height": "2rem",
+      "spyne-type-emphasized-headline-medium-tracking": "-0.025em",
+      "spyne-type-emphasized-headline-medium-weight": "700",
+      "spyne-type-headline-small-size": "1.25rem",
+      "spyne-type-headline-small-line-height": "1.75rem",
+      "spyne-type-headline-small-tracking": "0em",
+      "spyne-type-headline-small-weight": "600",
+      "spyne-type-emphasized-headline-small-size": "1.25rem",
+      "spyne-type-emphasized-headline-small-line-height": "1.75rem",
+      "spyne-type-emphasized-headline-small-tracking": "0em",
+      "spyne-type-emphasized-headline-small-weight": "700",
+      "spyne-type-title-large-size": "1.125rem",
+      "spyne-type-title-large-line-height": "1.75rem",
+      "spyne-type-title-large-tracking": "0em",
+      "spyne-type-title-large-weight": "600",
+      "spyne-type-emphasized-title-large-size": "1.125rem",
+      "spyne-type-emphasized-title-large-line-height": "1.75rem",
+      "spyne-type-emphasized-title-large-tracking": "0em",
+      "spyne-type-emphasized-title-large-weight": "700",
+      "spyne-type-title-medium-size": "1rem",
+      "spyne-type-title-medium-line-height": "1.5rem",
+      "spyne-type-title-medium-tracking": "0em",
+      "spyne-type-title-medium-weight": "600",
+      "spyne-type-emphasized-title-medium-size": "1rem",
+      "spyne-type-emphasized-title-medium-line-height": "1.5rem",
+      "spyne-type-emphasized-title-medium-tracking": "0em",
+      "spyne-type-emphasized-title-medium-weight": "700",
+      "spyne-type-title-small-size": "0.875rem",
+      "spyne-type-title-small-line-height": "1.25rem",
+      "spyne-type-title-small-tracking": "0em",
+      "spyne-type-title-small-weight": "600",
+      "spyne-type-emphasized-title-small-size": "0.875rem",
+      "spyne-type-emphasized-title-small-line-height": "1.25rem",
+      "spyne-type-emphasized-title-small-tracking": "0em",
+      "spyne-type-emphasized-title-small-weight": "700",
+      "spyne-type-body-large-size": "1rem",
+      "spyne-type-body-large-line-height": "1.5rem",
+      "spyne-type-body-large-tracking": "0em",
+      "spyne-type-body-large-weight": "400",
+      "spyne-type-emphasized-body-large-size": "1rem",
+      "spyne-type-emphasized-body-large-line-height": "1.5rem",
+      "spyne-type-emphasized-body-large-tracking": "0em",
+      "spyne-type-emphasized-body-large-weight": "600",
+      "spyne-type-body-medium-size": "0.875rem",
+      "spyne-type-body-medium-line-height": "1.25rem",
+      "spyne-type-body-medium-tracking": "0em",
+      "spyne-type-body-medium-weight": "400",
+      "spyne-type-emphasized-body-medium-size": "0.875rem",
+      "spyne-type-emphasized-body-medium-line-height": "1.25rem",
+      "spyne-type-emphasized-body-medium-tracking": "0em",
+      "spyne-type-emphasized-body-medium-weight": "600",
+      "spyne-type-body-small-size": "0.75rem",
+      "spyne-type-body-small-line-height": "1rem",
+      "spyne-type-body-small-tracking": "0em",
+      "spyne-type-body-small-weight": "400",
+      "spyne-type-emphasized-body-small-size": "0.75rem",
+      "spyne-type-emphasized-body-small-line-height": "1rem",
+      "spyne-type-emphasized-body-small-tracking": "0em",
+      "spyne-type-emphasized-body-small-weight": "600",
+      "spyne-type-label-large-size": "0.875rem",
+      "spyne-type-label-large-line-height": "1.25rem",
+      "spyne-type-label-large-tracking": "0em",
+      "spyne-type-label-large-weight": "500",
+      "spyne-type-emphasized-label-large-size": "0.875rem",
+      "spyne-type-emphasized-label-large-line-height": "1.25rem",
+      "spyne-type-emphasized-label-large-tracking": "0em",
+      "spyne-type-emphasized-label-large-weight": "600",
+      "spyne-type-label-large-weight-prominent": "600",
+      "spyne-type-label-medium-size": "0.75rem",
+      "spyne-type-label-medium-line-height": "1rem",
+      "spyne-type-label-medium-tracking": "0em",
+      "spyne-type-label-medium-weight": "500",
+      "spyne-type-emphasized-label-medium-size": "0.75rem",
+      "spyne-type-emphasized-label-medium-line-height": "1rem",
+      "spyne-type-emphasized-label-medium-tracking": "0em",
+      "spyne-type-emphasized-label-medium-weight": "600",
+      "spyne-type-label-medium-weight-prominent": "600",
+      "spyne-type-label-small-size": "0.75rem",
+      "spyne-type-label-small-line-height": "1rem",
+      "spyne-type-label-small-tracking": "0em",
+      "spyne-type-label-small-weight": "500",
+      "spyne-type-emphasized-label-small-size": "0.75rem",
+      "spyne-type-emphasized-label-small-line-height": "1rem",
+      "spyne-type-emphasized-label-small-tracking": "0em",
+      "spyne-type-emphasized-label-small-weight": "600",
+      "spyne-radius-extra-small": "0.125rem",
+      "spyne-radius-small": "0.25rem",
+      "spyne-radius-medium": "0.375rem",
+      "spyne-radius-large": "0.5rem",
+      "spyne-radius-large-increased": "0.75rem",
+      "spyne-radius-extra-large": "1rem",
+      "spyne-radius-extra-large-increased": "1.5rem",
+      "spyne-radius-extra-extra-large": "2rem"
+    },
+    "color-derived": {
+      "spyne-color-field": "var(--spyne-color-surface)"
+    }
+  },
+  "components": {
+    "button": {
+      "base": {
+        "container-shape-round": "6px",
+        "container-shape-square": "6px",
+        "pressed-container-shape": "6px",
+        "selected-container-shape-round": "6px",
+        "container-height": "40px",
+        "leading-space": "16px",
+        "trailing-space": "16px"
+      },
+      "sizes": {
+        "xs": {
+          "container-shape-round": "6px",
+          "container-shape-square": "6px",
+          "pressed-container-shape": "6px",
+          "selected-container-shape-round": "6px",
+          "container-height": "32px",
+          "leading-space": "12px",
+          "trailing-space": "12px"
+        },
+        "sm": {
+          "container-shape-round": "6px",
+          "container-shape-square": "6px",
+          "pressed-container-shape": "6px",
+          "selected-container-shape-round": "6px",
+          "container-height": "40px",
+          "leading-space": "16px",
+          "trailing-space": "16px"
+        },
+        "md": {
+          "container-shape-round": "8px",
+          "container-shape-square": "8px",
+          "pressed-container-shape": "8px",
+          "selected-container-shape-round": "8px",
+          "container-height": "48px",
+          "leading-space": "20px",
+          "trailing-space": "20px"
+        },
+        "lg": {
+          "container-shape-round": "8px",
+          "container-shape-square": "8px",
+          "pressed-container-shape": "8px",
+          "selected-container-shape-round": "8px",
+          "container-height": "56px",
+          "leading-space": "24px",
+          "trailing-space": "24px"
+        },
+        "xl": {
+          "container-shape-round": "12px",
+          "container-shape-square": "12px",
+          "pressed-container-shape": "12px",
+          "selected-container-shape-round": "12px",
+          "container-height": "64px",
+          "leading-space": "32px",
+          "trailing-space": "32px"
+        }
+      },
+      "tonal": {
+        "container-color": "var(--spyne-color-accent-2-container)",
+        "focused-icon-color": "var(--spyne-color-on-accent-2-container)",
+        "focused-label-text-color": "var(--spyne-color-on-accent-2-container)",
+        "focused-state-layer-color": "var(--spyne-color-on-accent-2-container)",
+        "hovered-icon-color": "var(--spyne-color-on-accent-2-container)",
+        "hovered-label-text-color": "var(--spyne-color-on-accent-2-container)",
+        "hovered-state-layer-color": "var(--spyne-color-on-accent-2-container)",
+        "icon-color": "var(--spyne-color-on-accent-2-container)",
+        "label-text-color": "var(--spyne-color-on-accent-2-container)",
+        "pressed-icon-color": "var(--spyne-color-on-accent-2-container)",
+        "pressed-label-text-color": "var(--spyne-color-on-accent-2-container)",
+        "pressed-state-layer-color": "var(--spyne-color-on-accent-2-container)",
+        "unselected-focused-icon-color": "var(--spyne-color-on-accent-2-container)",
+        "unselected-focused-label-text-color": "var(--spyne-color-on-accent-2-container)",
+        "unselected-focused-state-layer-color": "var(--spyne-color-on-accent-2-container)",
+        "unselected-hovered-icon-color": "var(--spyne-color-on-accent-2-container)",
+        "unselected-hovered-label-text-color": "var(--spyne-color-on-accent-2-container)",
+        "unselected-hovered-state-layer-color": "var(--spyne-color-on-accent-2-container)",
+        "unselected-icon-color": "var(--spyne-color-on-accent-2-container)",
+        "unselected-label-text-color": "var(--spyne-color-on-accent-2-container)",
+        "unselected-pressed-icon-color": "var(--spyne-color-on-accent-2-container)",
+        "unselected-pressed-label-text-color": "var(--spyne-color-on-accent-2-container)",
+        "unselected-pressed-state-layer-color": "var(--spyne-color-on-accent-2-container)"
+      },
+      "elevated": {
+        "container-color": "var(--gust-raised)",
+        "label-text-color": "var(--spyne-color-text)"
+      },
+      "outlined": {
+        "outline-color": "var(--spyne-color-border-strong)",
+        "label-text-color": "var(--spyne-color-text)"
+      }
+    },
+    "icon-button": {
+      "container-shape-round": "6px",
+      "container-shape-square": "6px",
+      "pressed-container-shape": "6px",
+      "selected-container-shape-round": "6px"
+    },
+    "icon-button-styles": {
+      "tonal": {
+        "container-color": "var(--spyne-color-accent-2-container)",
+        "focused-icon-color": "var(--spyne-color-on-accent-2-container)",
+        "focused-state-layer-color": "var(--spyne-color-on-accent-2-container)",
+        "hovered-icon-color": "var(--spyne-color-on-accent-2-container)",
+        "hovered-state-layer-color": "var(--spyne-color-on-accent-2-container)",
+        "icon-color": "var(--spyne-color-on-accent-2-container)",
+        "pressed-icon-color": "var(--spyne-color-on-accent-2-container)",
+        "pressed-state-layer-color": "var(--spyne-color-on-accent-2-container)",
+        "unselected-container-color": "var(--spyne-color-accent-2-container)",
+        "unselected-focused-icon-color": "var(--spyne-color-on-accent-2-container)",
+        "unselected-focused-state-layer-color": "var(--spyne-color-on-accent-2-container)",
+        "unselected-hovered-icon-color": "var(--spyne-color-on-accent-2-container)",
+        "unselected-hovered-state-layer-color": "var(--spyne-color-on-accent-2-container)",
+        "unselected-icon-color": "var(--spyne-color-on-accent-2-container)",
+        "unselected-pressed-icon-color": "var(--spyne-color-on-accent-2-container)",
+        "unselected-pressed-state-layer-color": "var(--spyne-color-on-accent-2-container)"
+      }
+    },
+    "button-group-connected": {
+      "container-shape": "6px"
+    },
+    "elevated-card": {
+      "container-shape": "8px",
+      "container-color": "var(--gust-raised)"
+    },
+    "outlined-card": {
+      "container-shape": "8px",
+      "container-color": "var(--gust-raised)",
+      "outline-width": "1px"
+    },
+    "outlined-text-field": {
+      "container-shape": "6px",
+      "outline-sides": "all"
+    },
+    "filled-text-field": {
+      "container-shape": "6px 6px 0px 0px"
+    },
+    "outlined-select": {
+      "text-field-container-shape": "6px",
+      "menu-container-shape": "6px"
+    },
+    "checkbox": {
+      "container-shape": "4px"
+    },
+    "assist-chip": {
+      "container-shape": "6px"
+    },
+    "filter-chip": {
+      "container-shape": "6px"
+    },
+    "dialog": {
+      "container-shape": "12px",
+      "container-color": "var(--gust-raised)"
+    },
+    "menu": {
+      "container-shape": "6px",
+      "container-color": "var(--gust-raised)"
+    },
+    "sheet-bottom": {
+      "docked-container-shape": "16px 16px 0px 0px"
+    },
+    "snackbar": {
+      "container-shape": "8px"
+    },
+    "plain-tooltip": {
+      "container-shape": "6px"
+    },
+    "data-table": {
+      "container-shape": "8px"
+    },
+    "list": {
+      "container-shape": "8px"
+    },
+    "carousel-item": {
+      "container-shape": "12px"
+    },
+    "date-picker": {
+      "container-shape": "8px",
+      "container-color": "var(--gust-raised)",
+      "date-container-shape": "6px",
+      "date-state-layer-shape": "6px",
+      "menu-button-container-shape": "6px"
+    },
+    "search-bar": {
+      "container-shape": "8px"
+    },
+    "search-view": {
+      "contained-docked-bar-shape": "8px",
+      "contained-docked-results-shape": "8px",
+      "docked-container-shape": "12px"
+    },
+    "app-bar": {
+      "container-color": "var(--spyne-color-surface)",
+      "on-scroll-container-color": "var(--spyne-color-surface)",
+      "title-color": "var(--spyne-color-text)",
+      "leading-icon-color": "var(--spyne-color-text-muted)",
+      "trailing-icon-color": "var(--spyne-color-text-muted)",
+      "container-height": "64px",
+      "search-container-shape": "8px"
+    },
+    "navigation-drawer": {
+      "active-indicator-shape": "6px"
+    }
+  }
+}

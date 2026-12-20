@@ -46,8 +46,10 @@
   box-shadow: var(--card-shadow-hover);
 }
 
-.spyne-page-card:focus {
-  outline: 3px solid hotpink;
+// A card that is a link draws its focus ring inside itself, in the accent, and
+// only for the keyboard.
+.spyne-page-card:focus-visible {
+  outline: 3px solid var(--spyne-color-accent);
   outline-offset: -3px;
 }
 

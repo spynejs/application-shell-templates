@@ -1,0 +1,23 @@
+// Buttons.
+//
+// The theme's values give a button its corners, height and spaces, and its
+// colors by style. Left for here: the weight of its words, and the elevated
+// button, which is the raised surface with a line round it and a small shadow,
+// where the core would draw a shadow from a height.
+
+@use 'sass:map';
+@use 'scales';
+
+@mixin styles {
+  main#app .spyne-btn {
+    --_weight: #{map.get(scales.$font-weight, 'semibold')};
+  }
+
+  main#app .spyne-btn-elevated:not(:disabled, [aria-disabled='true']) {
+    --_outline-width: 1px;
+    --_outline: var(--spyne-color-border);
+    --_shadow: #{map.get(scales.$shadow, 'xs')};
+    --_shadow-hover: #{map.get(scales.$shadow, 'sm')};
+    --_shadow-focus: #{map.get(scales.$shadow, 'xs')};
+  }
+}

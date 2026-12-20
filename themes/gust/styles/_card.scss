@@ -1,0 +1,24 @@
+// Cards.
+//
+// The theme's values make a card the raised surface, with a line round it and
+// a medium corner. Left for here: its shadow, and the larger one under the
+// pointer for a card that is a link.
+
+@use 'sass:map';
+@use 'scales';
+
+@mixin styles {
+  main#app {
+    .spyne-page-card,
+    .spyne-feature-card,
+    .spyne-testimonial {
+      box-shadow: map.get(scales.$shadow, 'sm');
+    }
+
+    @media (hover: hover) {
+      a.spyne-page-card:hover {
+        box-shadow: map.get(scales.$shadow, 'md');
+      }
+    }
+  }
+}

@@ -1,6 +1,7 @@
 {
   "name": "example",
   "label": "Example",
+  "about": "A theme in eight values. It gives a surface, a text color, an accent, two typefaces, a corner and a control size, and the default design system gives the rest.",
   "version": 1,
   "source": "an example of a theme that starts from the default: eight values, one component of its own, and one turned off",
   "minimum": {

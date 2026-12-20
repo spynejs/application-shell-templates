@@ -1,6 +1,11 @@
 {
   "name": "carbon",
-  "label": "Carbon-based",
+  "label": "Graphite",
+  "about": "Modelled on IBM’s Carbon Design System: its gray layers, square corners and productive type. An independent work, not affiliated with or endorsed by IBM.",
+  "origin": {
+    "label": "Carbon Design System",
+    "url": "https://carbondesignsystem.com"
+  },
   "version": 1,
   "standalone": true,
   "packs": [

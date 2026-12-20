@@ -65,6 +65,20 @@ $on-scroll-shadow-strength: 0.85;
         }
       }
 
+      // The title is a link home. Its press area is 40px high: it reaches past
+      // the words above and below, and moves nothing. The heading has the same
+      // room round it, since under 840px it cuts off what goes outside it.
+      .spyne-site-title h1 {
+        margin-block: -11px;
+        padding-block: 11px;
+      }
+
+      .spyne-logo-link {
+        display: inline-block;
+        margin-block: -11px;
+        padding-block: 11px;
+      }
+
       // The leading button. The Shell places the menu button at the top of the
       // header (ui/menu-hamburger.scss: top 0, a 30px box), which suited a header
       // 48px high. In this bar that leaves it high. Material centres a top app

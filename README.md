@@ -7,7 +7,7 @@ decides how all of it looks.
 
 It comes with three themes:
 
-- **Carbon-based**, the default, which draws the shell in the manner of IBM's
+- **Graphite**, the default, which draws the shell in the manner of IBM's
   [Carbon Design System](https://carbondesignsystem.com), with its colors read from
   Carbon's source.
 - **Material**, which draws the same shell in
@@ -43,7 +43,7 @@ One theme is built at a time: a site's stylesheet carries one theme, in its ligh
 and dark schemes.
 
 ```bash
-npm run theme               # build the default theme, the Carbon-based one
+npm run theme               # build the default theme, Graphite (`carbon`)
 npm run theme -- material   # build the Material theme
 npm run theme -- example    # build the example theme
 ```

@@ -1,0 +1,224 @@
+// The scales this theme reads, copied from the default theme of Tailwind CSS.
+//
+// Source: `theme.css` of the npm package tailwindcss, version 4.3.5 (the file
+// `packages/tailwindcss/theme.css` at the tag v4.3.5 of
+// github.com/tailwindlabs/tailwindcss), read 2026-12-09. Each value below is
+// that file's, as written there: nothing is rounded, converted or renamed
+// beyond dropping the custom property's prefix (`--color-slate-50` is
+// `slate-50` in `$color`). Of the color palettes, only the six this theme
+// reads are here.
+//
+// This theme is an independent work. It is not affiliated with or endorsed by
+// Tailwind Labs, and it uses no Tailwind CSS package, compiler or utility
+// class: these values are the whole of what it takes.
+//
+// The values are under the MIT License:
+//
+//   MIT License
+//
+//   Copyright (c) Tailwind Labs, Inc.
+//
+//   Permission is hereby granted, free of charge, to any person obtaining a copy
+//   of this software and associated documentation files (the "Software"), to deal
+//   in the Software without restriction, including without limitation the rights
+//   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+//   copies of the Software, and to permit persons to whom the Software is
+//   furnished to do so, subject to the following conditions:
+//
+//   The above copyright notice and this permission notice shall be included in all
+//   copies or substantial portions of the Software.
+//
+//   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+//   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+//   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+//   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+//   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+//   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+//   SOFTWARE.
+//
+// Where the values go is in ../MAPPING.md. The theme's file
+// (themes/gust.theme.json) and that table are written from this file by a
+// script that is not part of this template, so a value is changed here and
+// nowhere else.
+//
+// Each map is written one entry to a line, which is how that script reads it.
+
+// --color-*: white, black, and the six palettes this theme reads.
+$color: (
+  'white': #fff,
+  'black': #000,
+  'slate-50': oklch(98.4% 0.003 247.858),
+  'slate-100': oklch(96.8% 0.007 247.896),
+  'slate-200': oklch(92.9% 0.013 255.508),
+  'slate-300': oklch(86.9% 0.022 252.894),
+  'slate-400': oklch(70.4% 0.04 256.788),
+  'slate-500': oklch(55.4% 0.046 257.417),
+  'slate-600': oklch(44.6% 0.043 257.281),
+  'slate-700': oklch(37.2% 0.044 257.287),
+  'slate-800': oklch(27.9% 0.041 260.031),
+  'slate-900': oklch(20.8% 0.042 265.755),
+  'slate-950': oklch(12.9% 0.042 264.695),
+  'indigo-50': oklch(96.2% 0.018 272.314),
+  'indigo-100': oklch(93% 0.034 272.788),
+  'indigo-200': oklch(87% 0.065 274.039),
+  'indigo-300': oklch(78.5% 0.115 274.713),
+  'indigo-400': oklch(67.3% 0.182 276.935),
+  'indigo-500': oklch(58.5% 0.233 277.117),
+  'indigo-600': oklch(51.1% 0.262 276.966),
+  'indigo-700': oklch(45.7% 0.24 277.023),
+  'indigo-800': oklch(39.8% 0.195 277.366),
+  'indigo-900': oklch(35.9% 0.144 278.697),
+  'indigo-950': oklch(25.7% 0.09 281.288),
+  'red-50': oklch(97.1% 0.013 17.38),
+  'red-100': oklch(93.6% 0.032 17.717),
+  'red-200': oklch(88.5% 0.062 18.334),
+  'red-300': oklch(80.8% 0.114 19.571),
+  'red-400': oklch(70.4% 0.191 22.216),
+  'red-500': oklch(63.7% 0.237 25.331),
+  'red-600': oklch(57.7% 0.245 27.325),
+  'red-700': oklch(50.5% 0.213 27.518),
+  'red-800': oklch(44.4% 0.177 26.899),
+  'red-900': oklch(39.6% 0.141 25.723),
+  'red-950': oklch(25.8% 0.092 26.042),
+  'green-50': oklch(98.2% 0.018 155.826),
+  'green-100': oklch(96.2% 0.044 156.743),
+  'green-200': oklch(92.5% 0.084 155.995),
+  'green-300': oklch(87.1% 0.15 154.449),
+  'green-400': oklch(79.2% 0.209 151.711),
+  'green-500': oklch(72.3% 0.219 149.579),
+  'green-600': oklch(62.7% 0.194 149.214),
+  'green-700': oklch(52.7% 0.154 150.069),
+  'green-800': oklch(44.8% 0.119 151.328),
+  'green-900': oklch(39.3% 0.095 152.535),
+  'green-950': oklch(26.6% 0.065 152.934),
+  'amber-50': oklch(98.7% 0.022 95.277),
+  'amber-100': oklch(96.2% 0.059 95.617),
+  'amber-200': oklch(92.4% 0.12 95.746),
+  'amber-300': oklch(87.9% 0.169 91.605),
+  'amber-400': oklch(82.8% 0.189 84.429),
+  'amber-500': oklch(76.9% 0.188 70.08),
+  'amber-600': oklch(66.6% 0.179 58.318),
+  'amber-700': oklch(55.5% 0.163 48.998),
+  'amber-800': oklch(47.3% 0.137 46.201),
+  'amber-900': oklch(41.4% 0.112 45.904),
+  'amber-950': oklch(27.9% 0.077 45.635),
+  'sky-50': oklch(97.7% 0.013 236.62),
+  'sky-100': oklch(95.1% 0.026 236.824),
+  'sky-200': oklch(90.1% 0.058 230.902),
+  'sky-300': oklch(82.8% 0.111 230.318),
+  'sky-400': oklch(74.6% 0.16 232.661),
+  'sky-500': oklch(68.5% 0.169 237.323),
+  'sky-600': oklch(58.8% 0.158 241.966),
+  'sky-700': oklch(50% 0.134 242.749),
+  'sky-800': oklch(44.3% 0.11 240.79),
+  'sky-900': oklch(39.1% 0.09 240.876),
+  'sky-950': oklch(29.3% 0.066 243.157),
+);
+
+// --font-sans, --font-mono
+$font: (
+  'sans': (-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'),
+  'mono': (ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace),
+);
+
+// --spacing: the one step every space is a multiple of.
+$spacing: (
+  'step': 0.25rem,
+);
+
+// --text-*: the font sizes.
+$text: (
+  'xs': 0.75rem,
+  'sm': 0.875rem,
+  'base': 1rem,
+  'lg': 1.125rem,
+  'xl': 1.25rem,
+  '2xl': 1.5rem,
+  '3xl': 1.875rem,
+  '4xl': 2.25rem,
+  '5xl': 3rem,
+  '6xl': 3.75rem,
+  '7xl': 4.5rem,
+  '8xl': 6rem,
+  '9xl': 8rem,
+);
+
+// --text-*--line-height: each size's own line height.
+$text-line-height: (
+  'xs': calc(1 / 0.75),
+  'sm': calc(1.25 / 0.875),
+  'base': calc(1.5 / 1),
+  'lg': calc(1.75 / 1.125),
+  'xl': calc(1.75 / 1.25),
+  '2xl': calc(2 / 1.5),
+  '3xl': calc(2.25 / 1.875),
+  '4xl': calc(2.5 / 2.25),
+  '5xl': 1,
+  '6xl': 1,
+  '7xl': 1,
+  '8xl': 1,
+  '9xl': 1,
+);
+
+// --font-weight-*
+$font-weight: (
+  'thin': 100,
+  'extralight': 200,
+  'light': 300,
+  'normal': 400,
+  'medium': 500,
+  'semibold': 600,
+  'bold': 700,
+  'extrabold': 800,
+  'black': 900,
+);
+
+// --tracking-*
+$tracking: (
+  'tighter': -0.05em,
+  'tight': -0.025em,
+  'normal': 0em,
+  'wide': 0.025em,
+  'wider': 0.05em,
+  'widest': 0.1em,
+);
+
+// --leading-*
+$leading: (
+  'tight': 1.25,
+  'snug': 1.375,
+  'normal': 1.5,
+  'relaxed': 1.625,
+  'loose': 2,
+);
+
+// --radius-*
+$radius: (
+  'xs': 0.125rem,
+  'sm': 0.25rem,
+  'md': 0.375rem,
+  'lg': 0.5rem,
+  'xl': 0.75rem,
+  '2xl': 1rem,
+  '3xl': 1.5rem,
+  '4xl': 2rem,
+);
+
+// --shadow-*
+$shadow: (
+  '2xs': 0 1px rgb(0 0 0 / 0.05),
+  'xs': 0 1px 2px 0 rgb(0 0 0 / 0.05),
+  'sm': (0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)),
+  'md': (0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)),
+  'lg': (0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)),
+  'xl': (0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)),
+  '2xl': 0 25px 50px -12px rgb(0 0 0 / 0.25),
+  'inner': inset 0 2px 4px 0 rgb(0 0 0 / 0.05),
+);
+
+// --ease-*
+$ease: (
+  'in': (cubic-bezier(0.4, 0, 1, 1)),
+  'out': (cubic-bezier(0, 0, 0.2, 1)),
+  'in-out': (cubic-bezier(0.4, 0, 0.2, 1)),
+);

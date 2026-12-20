@@ -1,0 +1,22 @@
+// Gust's one color of its own, which is not a role of the list.
+//
+// What stands on a surface, such as a card on a page item, a dialog or a menu,
+// is white in the light scheme, where the page item under it is the palest
+// slate, and a lighter slate than the page item in the dark one. The role list
+// has one ladder of surfaces, from the page's toward the text's, and no step of
+// it is that color in both schemes. So the theme keeps it itself, as a custom
+// property of its own, and the theme's file names it for a card's, a dialog's
+// and a menu's surface.
+
+@use 'sass:map';
+@use 'scales';
+
+@mixin styles {
+  main#app {
+    --gust-raised: #{map.get(scales.$color, 'white')};
+
+    &[data-theme='dark'] {
+      --gust-raised: #{map.get(scales.$color, 'slate-800')};
+    }
+  }
+}

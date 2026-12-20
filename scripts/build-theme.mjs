@@ -462,6 +462,10 @@ function resolved(themeName) {
     label: file.label,
     version: file.version,
     source: file.source,
+    stage: file.stage,
+    scope: file.scope,
+    about: file.about,
+    origin: file.origin,
     from: parent,
     minimum: file.minimum || null,
     standalone: file.standalone === true,
@@ -692,6 +696,14 @@ const status = {
     from: theme.from,
     packs: theme.packs,
     minimum: theme.minimum,
+    // How far along the theme is, and what it is and is not, where its file
+    // says: a gallery shows both wherever it names the theme.
+    ...(theme.stage ? { stage: theme.stage } : {}),
+    ...(theme.scope ? { scope: theme.scope } : {}),
+    // What the theme is modelled on, in a sentence, and where that is to be
+    // found, where its file says: a gallery that lists themes says both.
+    ...(theme.about ? { about: theme.about } : {}),
+    ...(theme.origin ? { origin: theme.origin } : {}),
   },
   default: DEFAULT,
   components: catalog.components.map((component) => ({
